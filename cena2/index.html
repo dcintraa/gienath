@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cena 2: Nosso Primeiro Date 💖 - Geovana &amp; Nathalya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-pink: #ff2e93;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #b829ea;
+      --dark-night: #090b14;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', sans-serif;
+      background: radial-gradient(circle at 20% 15%, rgba(255, 46, 147, 0.16), transparent 40%),
+                  radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.14), transparent 40%),
+                  linear-gradient(180deg, #070911 0%, #111528 55%, #171b33 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .neon-title {
+      text-shadow: 0 3px 0 #4a0e4e, 0 0 18px rgba(255, 46, 147, 0.8), 0 0 32px rgba(0, 240, 255, 0.35);
+    }
+
+    .glass-panel {
+      background: rgba(15, 20, 38, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-game {
+      background: linear-gradient(180deg, #ff6bb5 0%, #e6227a 100%);
+      border: 2px solid #ffc2e2;
+      box-shadow: 0 4px 0 #8a0c45, 0 8px 18px rgba(255, 46, 147, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-game:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-game:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #8a0c45;
+    }
+
+    .btn-game:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 2px solid #bae6fd;
+      box-shadow: 0 4px 0 #0c4a6e, 0 8px 18px rgba(56, 189, 248, 0.4);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-cyan:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-cyan:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0c4a6e;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #f472b6;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 9px 8px 0 8px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .speech-bubble-cyan {
+      border-color: #38bdf8;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .float-soft {
+      animation: floatSoft 2.8s ease-in-out infinite;
+    }
+
+    @keyframes heartRise {
+      0% { transform: translateY(0) scale(0.6) rotate(-8deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110px) scale(1.25) rotate(10deg); opacity: 0; }
+    }
+
+    .kiss-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: heartRise 1.7s ease-out forwards;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .shake-wrong {
+      animation: shakeWrong 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 flex flex-col items-center justify-between min-h-screen">
+
+    <audio id="bgMusicPlayer" src="../musica.mp3" loop></audio>
+
+  <!-- Cabeçalho e seletor de etapas da Cena 2 -->
+  <header class="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-2 z-20">
+    <div class="text-center sm:text-left">
+      <h1 class="neon-title text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-cyan-300">
+        ep 02!
+      </h1>
+    </div>
+
+  </header>
+
+  <!-- Caixa de aviso / feedback dentro da página -->
+  </div>
+
+  <!-- Área principal da cena ativa -->
+  <main class="w-full max-w-5xl flex-1 my-3 flex flex-col justify-center">
+
+    <!-- =========================================================
+         ETAPA 1: SHOPPING DE MÃOS DADAS ATÉ O CINEMA
+    ========================================================== -->
+    <section id="stage1" class="glass-panel rounded-3xl p-4 sm:p-6 flex flex-col justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+          </span>
+        </div>
+        <div id="mallProgressText" class="text-xs sm:text-sm font-bold text-pink-300">
+          Distância até o cinema: 100%
+        </div>
+      </div>
+
+      <!-- Cenário do Shopping -->
+      <div class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 900 300" preserveAspectRatio="none">
+          <!-- Luzes do teto do shopping -->
+          <rect x="0" y="0" width="900" height="42" fill="#13182e"/>
+          <ellipse cx="160" cy="36" rx="85" ry="14" fill="#fde68a" opacity="0.22"/>
+          <ellipse cx="450" cy="36" rx="85" ry="14" fill="#67e8f9" opacity="0.22"/>
+          <ellipse cx="740" cy="36" rx="85" ry="14" fill="#f9a8d4" opacity="0.25"/>
+
+          <!-- Vitrines das lojas -->
+          <rect x="55" y="65" width="170" height="135" rx="10" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+          <text x="140" y="92" text-anchor="middle" fill="#f472b6" font-size="14" font-weight="bold">renner </text>
+          <rect x="260" y="65" width="170" height="135" rx="10" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+          <text x="345" y="92" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">mcdonalds</text>
+
+          <!-- Entrada do Cinema "A Noiva" no fim do corredor -->
+          <rect x="655" y="48" width="205" height="162" rx="14" fill="#2a1238" stroke="#ff2e93" stroke-width="4"/>
+          <rect x="675" y="62" width="165" height="36" rx="8" fill="#ff2e93"/>
+          <text x="757" y="85" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">CINEMA • A NOIVA</text>
+          <rect x="702" y="112" width="110" height="98" rx="8" fill="#0f0817" stroke="#f472b6" stroke-width="2"/>
+          <text x="757" y="162" text-anchor="middle" fill="#fbcfe8" font-size="12" font-weight="bold">ENTRAR 🎬</text>
+
+          <!-- Piso do shopping -->
+          <rect x="0" y="210" width="900" height="90" fill="#1e243b"/>
+          <line x1="0" y1="210" x2="900" y2="210" stroke="#64748b" stroke-width="3"/>
+          <line x1="0" y1="252" x2="900" y2="252" stroke="#334155" stroke-width="2" stroke-dasharray="18 14"/>
+        </svg>
+
+        <!-- Dupla caminhando de mãos dadas -->
+        <div id="mallCoupleUnit" class="absolute bottom-7 transition-all duration-150 flex flex-col items-center" style="left: 6%;">
+          <div id="mallBubble" class="speech-bubble rounded-2xl px-3 py-1 text-xs font-bold mb-1 whitespace-nowrap">
+            de mãos dadas até o cinema! 💕
+          </div>
+          <div class="flex items-end">
+            <!-- Geovana -->
+            <div class="w-16 sm:w-20">
+              <svg viewBox="0 0 125 145" class="w-full h-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.65)]">
+                <path d="M22 88 Q30 70 62.5 70 Q95 70 103 88 L110 138 L15 138 Z" fill="#181b22"/>
+                <rect x="36" y="16" width="53" height="52" rx="18" fill="#f7c8ab"/>
+                <!-- Apenas o boné da Geovana, sem volume nas laterais -->
+                <path d="M36 24 C36 4, 89 4, 89 24 Z" fill="#5d635e"/>
+                <ellipse cx="62.5" cy="12" rx="7.5" ry="3.2" fill="#1e201f" stroke="#d4af37" stroke-width="1.1"/>
+                <path d="M43 34 Q49 31 55 34" fill="none" stroke="#3b1d0e" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="47" y1="31" x2="46" y2="36" stroke="#f7c8ab" stroke-width="1.4"/>
+                <path d="M70 34 Q76 31 82 34" fill="none" stroke="#3b1d0e" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M44 43 Q49 38 54 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M71 43 Q76 38 81 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="46" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+                <ellipse cx="79" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+                <circle cx="56" cy="48" r="1" fill="#b86b4b"/><circle cx="62.5" cy="49" r="1" fill="#b86b4b"/><circle cx="69" cy="48" r="1" fill="#b86b4b"/>
+                <path d="M54 55 Q62.5 63 71 55" fill="none" stroke="#9e4736" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="34" cy="47" r="3.6" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>
+              </svg>
+            </div>
+
+            <!-- Mãos dadas ao centro -->
+            <div class="w-4 h-4 rounded-full bg-rose-400 border border-white -mx-1 mb-5 z-10 flex items-center justify-center text-[9px]">
+              💖
+            </div>
+
+            <!-- Nathalya (olhos verdes destacados com rímel + cachos volumosos) -->
+            <div class="w-16 sm:w-20">
+              <svg viewBox="0 0 130 145" class="w-full h-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.65)]">
+                <!-- Massa de cachos volumosos -->
+                <g fill="#2b1206">
+                  <circle cx="65" cy="24" r="22"/><circle cx="44" cy="30" r="18"/><circle cx="86" cy="30" r="18"/>
+                  <circle cx="30" cy="48" r="18"/><circle cx="100" cy="48" r="18"/>
+                  <circle cx="26" cy="70" r="19"/><circle cx="104" cy="70" r="19"/>
+                  <circle cx="25" cy="94" r="19"/><circle cx="105" cy="94" r="19"/>
+                  <circle cx="27" cy="118" r="18"/><circle cx="103" cy="118" r="18"/>
+                </g>
+                <path d="M26 98 Q34 80 65 80 Q96 80 104 98 L112 138 L18 138 Z" fill="#181a22"/>
+                <path d="M84 82 L96 138 L88 138 L78 83 Z" fill="#ef4444"/>
+                <rect x="38" y="24" width="54" height="54" rx="22" fill="#f7c8ab"/>
+                <!-- Cachos laterais volumosos sem mecha alaranjada -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M39 36 C27 42, 27 54, 37 60 C45 64, 27 76, 33 88 C39 98, 24 110, 32 122" stroke="#260f05" stroke-width="9.5"/>
+                  <path d="M91 36 C103 42, 103 54, 93 60 C85 64, 103 76, 97 88 C91 98, 106 110, 98 122" stroke="#260f05" stroke-width="9.5"/>
+                </g>
+                <!-- Sobrancelhas finas e olhos verdes com rímel -->
+                <path d="M46 43 Q52 40 58 43" fill="none" stroke="#4a2210" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M72 43 Q78 40 84 43" fill="none" stroke="#4a2210" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="52" cy="52" rx="6.8" ry="7.4" fill="#ffffff"/>
+                <circle cx="52" cy="52.5" r="5" fill="#2e7d32"/>
+                <circle cx="52" cy="52.5" r="2.8" fill="#0f2e11"/>
+                <circle cx="50" cy="50" r="1.8" fill="#ffffff"/>
+                <path d="M45 48 Q52 43 59 48" fill="none" stroke="#140914" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M45 49 L42 47 M59 49 L62 47" stroke="#140914" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="78" cy="52" rx="6.8" ry="7.4" fill="#ffffff"/>
+                <circle cx="78" cy="52.5" r="5" fill="#2e7d32"/>
+                <circle cx="78" cy="52.5" r="2.8" fill="#0f2e11"/>
+                <circle cx="76" cy="50" r="1.8" fill="#ffffff"/>
+                <path d="M71 48 Q78 43 85 48" fill="none" stroke="#140914" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M71 49 L68 47 M85 49 L88 47" stroke="#140914" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="45" cy="61" rx="6" ry="2.8" fill="#ff758f" opacity="0.55"/>
+                <ellipse cx="85" cy="61" rx="6" ry="2.8" fill="#ff758f" opacity="0.55"/>
+                <path d="M58 67 Q65 73 72 67" fill="none" stroke="#c45c4c" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles de movimento na Etapa 1 -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button onclick="moveMallCouple(-1)" class="btn-cyan px-4 py-2 rounded-xl font-bold text-sm text-white">← Voltar</button>
+          <button onclick="moveMallCouple(1)" class="btn-game px-4 py-2 rounded-xl font-bold text-sm text-white">Andar →</button>
+        </div>
+        <button id="enterCinemaBtn" onclick="goToStage(2)" disabled class="btn-game px-5 py-2.5 rounded-xl font-bold text-sm text-white">
+          Entrar no Cinema "A Noiva" 🎬
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ETAPA 2: CINEMA ("A NOIVA") + QUIZ "TOC TOC" / "NAOMIABANDONE"
+    ========================================================== -->
+    <section id="stage2" class="hidden glass-panel rounded-3xl p-4 sm:p-6 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-400/30">
+            cinema
+          </span>
+          <h2 id="cinemaMissionTitle" class="text-lg sm:text-xl font-bold mt-1">
+                 achem as cadeiras de vocês
+          </h2>
+        </div>
+        <div id="cinemaSeatStatus" class="text-xs sm:text-sm font-bold text-cyan-300">
+          Poltrona alvo: C4
+        </div>
+      </div>
+
+      <!-- Bloco A: Sala de cinema com cadeiras e movimentação via setas do teclado -->
+      <div id="cinemaSeatingPhase" class="flex flex-col gap-3">
+        <div class="w-full py-2 rounded-xl bg-gradient-to-r from-purple-950 via-pink-950 to-purple-950 border border-pink-400/40 text-center text-xs sm:text-sm font-bold tracking-wider text-pink-200 shadow-inner">
+          🎥 • ASSISTINDO A NOIVA 🎥
+        </div>
+
+        <div class="relative bg-slate-950/90 border border-white/10 rounded-2xl p-3 sm:p-4 overflow-x-auto">
+          <div id="cinemaSeatsGrid" class="grid grid-cols-8 gap-2 min-w-[440px] max-w-2xl mx-auto"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-slate-300">
+          </div>
+          <button id="confirmSeatBtn" onclick="confirmCinemaSeat()" disabled class="btn-game px-5 py-2 rounded-xl text-sm font-bold text-white">
+            Sentar Juntas na C4 🍿
+          </button>
+        </div>
+      </div>
+
+      <!-- Bloco B: Elas sentadas próximas com balde de pipoca + Quiz "toc toc" -> "naomiabandone" -->
+      <div id="cinemaQuizPhase" class="hidden flex-col gap-4">
+        <div class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-pink-400/30 bg-gradient-to-b from-[#160b24] via-[#221138] to-[#11091d] flex flex-col items-center justify-end p-3">
+          <!-- Telão iluminado no fundo -->
+          <div class="absolute top-3 w-4/5 max-w-md py-1.5 px-3 rounded-xl bg-pink-500/15 border border-pink-300/30 text-center text-xs text-pink-200 font-semibold">
+            🎬 "A Noiva" passando no telão 🎬
+          </div>
+
+          <!-- Geovana e Nathalya sentadas bem próximas com balde de pipoca no meio -->
+          <div class="relative z-10 flex items-end justify-center gap-0 sm:gap-1 mt-8">
+            <!-- Geovana sentada -->
+            <div class="flex flex-col items-center -mr-2 z-10">
+              <div id="geoQuizBubble" class="speech-bubble speech-bubble-cyan rounded-2xl px-3 py-1 text-xs font-bold mb-1 whitespace-nowrap">
+                toc toc
+              </div>
+              <div class="w-20 sm:w-24">
+                <svg viewBox="0 0 125 140" class="w-full h-auto">
+                  <path d="M22 86 Q30 68 62.5 68 Q95 68 103 86 L110 135 L15 135 Z" fill="#181b22"/>
+                  <rect x="36" y="16" width="53" height="52" rx="18" fill="#f7c8ab"/>
+                  <!-- Apenas o boné da Geovana, sem volume nas laterais -->
+                  <path d="M36 24 C36 4, 89 4, 89 24 Z" fill="#5d635e"/>
+                  <ellipse cx="62.5" cy="12" rx="7.5" ry="3.2" fill="#1e201f" stroke="#d4af37" stroke-width="1.1"/>
+                  <path d="M43 34 Q49 31 55 34" fill="none" stroke="#3b1d0e" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M70 34 Q76 31 82 34" fill="none" stroke="#3b1d0e" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M44 43 Q49 38 54 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M71 43 Q76 38 81 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+                  <ellipse cx="46" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+                  <ellipse cx="79" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+                  <circle cx="56" cy="48" r="1" fill="#b86b4b"/><circle cx="62.5" cy="49" r="1" fill="#b86b4b"/><circle cx="69" cy="48" r="1" fill="#b86b4b"/>
+                  <path d="M54 55 Q62.5 63 71 55" fill="none" stroke="#9e4736" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="34" cy="47" r="3.6" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Balde de pipoca entre elas -->
+            <div class="flex flex-col items-center z-20 -mx-1 mb-1">
+              <svg viewBox="0 0 70 75" class="w-12 sm:w-14 h-auto drop-shadow-md">
+                <circle cx="22" cy="18" r="8" fill="#fef9c3"/><circle cx="35" cy="14" r="9" fill="#ffffff"/>
+                <circle cx="48" cy="18" r="8" fill="#fef08a"/><circle cx="30" cy="22" r="7" fill="#ffffff"/>
+                <circle cx="42" cy="22" r="7" fill="#fef9c3"/>
+                <polygon points="14,26 56,26 50,68 20,68" fill="#ef4444" stroke="#fca5a5" stroke-width="2"/>
+                <polygon points="24,26 32,26 30,68 22,68" fill="#ffffff"/>
+                <polygon points="38,26 46,26 48,68 40,68" fill="#ffffff"/>
+              </svg>
+            </div>
+
+            <!-- Nathalya sentada bem próxima -->
+            <div class="flex flex-col items-center -ml-2 z-10">
+              <div id="natQuizBubble" class="hidden speech-bubble rounded-2xl px-3 py-1 text-xs font-bold mb-1 whitespace-nowrap">
+                quem é?
+              </div>
+              <div class="w-20 sm:w-24">
+                <svg viewBox="0 0 130 140" class="w-full h-auto">
+                  <g fill="#2b1206">
+                    <circle cx="65" cy="24" r="23"/><circle cx="43" cy="30" r="19"/><circle cx="87" cy="30" r="19"/>
+                    <circle cx="28" cy="48" r="19"/><circle cx="102" cy="48" r="19"/>
+                    <circle cx="24" cy="72" r="20"/><circle cx="106" cy="72" r="20"/>
+                    <circle cx="24" cy="96" r="20"/><circle cx="106" cy="96" r="20"/>
+                    <circle cx="26" cy="118" r="18"/><circle cx="104" cy="118" r="18"/>
+                  </g>
+                  <path d="M26 98 Q34 80 65 80 Q96 80 104 98 L112 135 L18 135 Z" fill="#181a22"/>
+                  <path d="M84 82 L96 135 L88 135 L78 83 Z" fill="#ef4444"/>
+                  <rect x="38" y="24" width="54" height="54" rx="22" fill="#f7c8ab"/>
+                  <!-- Cachos laterais uniformes sem mecha alaranjada -->
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M39 36 C26 42, 26 54, 37 60 C45 64, 26 76, 32 88 C39 98, 23 110, 31 122" stroke="#260f05" stroke-width="9.5"/>
+                    <path d="M91 36 C104 42, 104 54, 93 60 C85 64, 104 76, 98 88 C91 98, 107 110, 99 122" stroke="#260f05" stroke-width="9.5"/>
+                  </g>
+                  <path d="M46 43 Q52 40 58 43" fill="none" stroke="#4a2210" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M72 43 Q78 40 84 43" fill="none" stroke="#4a2210" stroke-width="1.8" stroke-linecap="round"/>
+                  <ellipse cx="52" cy="52" rx="6.8" ry="7.4" fill="#ffffff"/>
+                  <circle cx="52" cy="52.5" r="5" fill="#2e7d32"/>
+                  <circle cx="52" cy="52.5" r="2.8" fill="#0f2e11"/>
+                  <circle cx="50" cy="50" r="1.8" fill="#ffffff"/>
+                  <path d="M45 48 Q52 43 59 48" fill="none" stroke="#140914" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M45 49 L42 47 M59 49 L62 47" stroke="#140914" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="78" cy="52" rx="6.8" ry="7.4" fill="#ffffff"/>
+                  <circle cx="78" cy="52.5" r="5" fill="#2e7d32"/>
+                  <circle cx="78" cy="52.5" r="2.8" fill="#0f2e11"/>
+                  <circle cx="76" cy="50" r="1.8" fill="#ffffff"/>
+                  <path d="M71 48 Q78 43 85 48" fill="none" stroke="#140914" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M71 49 L68 47 M85 49 L88 47" stroke="#140914" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="45" cy="61" rx="6" ry="2.8" fill="#ff758f" opacity="0.55"/>
+                  <ellipse cx="85" cy="61" rx="6" ry="2.8" fill="#ff758f" opacity="0.55"/>
+                  <path d="M58 67 Q65 73 72 67" fill="none" stroke="#c45c4c" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campo de digitação da Nathalya no quiz -->
+        <div class="bg-slate-900/90 border border-pink-400/30 rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="quizPromptLabel" class="text-xs sm:text-sm font-bold text-pink-200">
+            responda o toc toc da geovana
+            </div>
+            <span id="quizStepBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">
+              Passo 1/2
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="quizAnswerInput"
+              type="text"
+              placeholder="Digite aqui..."
+              onkeydown="if(event.key === 'Enter') submitCinemaQuiz();"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-white/20 text-white text-sm focus:outline-none focus:border-pink-400"
+            />
+            <button onclick="submitCinemaQuiz()" class="btn-game px-5 py-2.5 rounded-xl font-bold text-sm text-white">
+              Responder 💬
+            </button>
+          </div>
+
+          <div id="quizFeedback" class="text-xs text-amber-200 min-h-[18px]"></div>
+
+          <div id="goToBarBtnWrap" class="hidden pt-1">
+            <button onclick="goToStage(3)" class="btn-cyan w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-sm text-white">
+              bora pro bar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ETAPA 3: BAR NA AUGUSTA, BEBIDAS, BANHEIRO E PRIMEIRO BEIJO
+    ========================================================== -->
+    <section id="stage3" class="hidden glass-panel rounded-3xl p-4 sm:p-6 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-500/25 text-purple-200 border border-purple-400/35">
+            bar na augusta
+          </span>
+          <h2 id="barMissionTitle" class="text-lg sm:text-xl font-bold mt-1">
+            Sentem nas cadeiras do bar e peçam os drinks!
+          </h2>
+        </div>
+        <div id="barStepCounter" class="text-xs sm:text-sm font-bold text-pink-300">
+          Etapa 1/4
+        </div>
+      </div>
+
+      <!-- Cenário principal do Bar na Augusta -->
+      <div id="barMainScene" class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-b from-[#1a102b] via-[#24163b] to-[#120c1f]">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 900 300" preserveAspectRatio="none">
+          <!-- Neon da Augusta -->
+          <rect x="45" y="24" width="220" height="36" rx="10" fill="#2b0e29" stroke="#ff2e93" stroke-width="2.5"/>
+          <text x="155" y="47" text-anchor="middle" fill="#ff85c2" font-size="14" font-weight="bold"> • santa augusta
+
+          <!-- Porta do Banheiro bem destacada à direita -->
+          <rect x="720" y="54" width="126" height="162" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="3.5"/>
+          <rect x="732" y="26" width="102" height="24" rx="6" fill="#0284c7"/>
+          <text x="783" y="42" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">🚻 BANHEIRO</text>
+          <circle cx="830" cy="138" r="5" fill="#fde047"/>
+
+          <!-- Piso do bar -->
+          <rect x="0" y="216" width="900" height="84" fill="#1c162b"/>
+          <line x1="0" y1="216" x2="900" y2="216" stroke="#6d5999" stroke-width="3"/>
+
+          <!-- Cadeiras do bar -->
+          <rect x="265" y="168" width="44" height="10" rx="4" fill="#854d27"/>
+          <rect x="273" y="178" width="6" height="38" fill="#5c3317"/>
+          <rect x="295" y="178" width="6" height="38" fill="#5c3317"/>
+
+          <rect x="445" y="168" width="44" height="10" rx="4" fill="#854d27"/>
+          <rect x="453" y="178" width="6" height="38" fill="#5c3317"/>
+          <rect x="475" y="178" width="6" height="38" fill="#5c3317"/>
+        </svg>
+
+        <!-- Mesa e drinks -->
+        <div id="barTableAndDrinks" class="absolute bottom-6 left-[34%] z-20 flex flex-col items-center">
+          <div id="drinksOnTable" class="hidden flex items-center gap-2 mb-0.5 text-lg">
+            <span>🍹</span><span>🍸</span>
+          </div>
+          <div class="w-28 h-4 rounded-full bg-amber-900 border border-amber-500/50 shadow-lg"></div>
+          <div class="w-3 h-10 bg-stone-800"></div>
+        </div>
+
+        <!-- Geovana (maior que a Nathalya no bar + cabelo ondulado repicadinho) -->
+        <div id="barGeovanaUnit" class="absolute bottom-7 z-10 transition-all duration-300 flex flex-col items-center" style="left: 26%;">
+          <div id="geoBarBubble" class="speech-bubble speech-bubble-cyan rounded-2xl px-3 py-1 text-xs font-bold mb-1 whitespace-nowrap">
+            nao aguento mais minhas pernas, vamos sentar
+          </div>
+          <div class="w-24 sm:w-28">
+            <svg viewBox="0 0 135 145" class="w-full h-auto">
+              <path d="M22 88 Q30 70 62.5 70 Q95 70 103 88 L110 138 L15 138 Z" fill="#181b22"/>
+              <!-- Braço da Geovana passando pelo ombro da Nathalya quando sentadas e abraçadas -->
+              <path id="geoHugArmBar" d="M95 82 Q122 76 144 86" fill="none" stroke="#f7c8ab" stroke-width="8" stroke-linecap="round" class="hidden"/>
+              <rect x="36" y="16" width="53" height="52" rx="18" fill="#f7c8ab"/>
+              <!-- Apenas o boné da Geovana, sem volume nas laterais -->
+              <path d="M36 24 C36 4, 89 4, 89 24 Z" fill="#5d635e"/>
+              <ellipse cx="62.5" cy="12" rx="7.5" ry="3.2" fill="#1e201f" stroke="#d4af37" stroke-width="1.1"/>
+              <path d="M43 34 Q49 31 55 34" fill="none" stroke="#3b1d0e" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M70 34 Q76 31 82 34" fill="none" stroke="#3b1d0e" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M44 43 Q49 38 54 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M71 43 Q76 38 81 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="46" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+              <ellipse cx="79" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+              <circle cx="56" cy="48" r="1" fill="#b86b4b"/><circle cx="62.5" cy="49" r="1" fill="#b86b4b"/><circle cx="69" cy="48" r="1" fill="#b86b4b"/>
+              <path d="M54 55 Q62.5 63 71 55" fill="none" stroke="#9e4736" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="34" cy="47" r="3.6" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Nathalya (segue a Geovana usando as setas / WASD do teclado) -->
+        <div id="barNathalyaUnit" class="absolute bottom-7 z-20 transition-all duration-150 flex flex-col items-center" style="left: 48%;">
+          <div id="natBarBubble" class="speech-bubble rounded-2xl px-3 py-1 text-xs font-bold mb-1 whitespace-nowrap">
+            sedentaria, é a idade
+          </div>
+          <div class="w-18 sm:w-20">
+            <svg viewBox="0 0 130 145" class="w-full h-auto">
+              <g fill="#2b1206">
+                <circle cx="65" cy="24" r="23"/><circle cx="43" cy="30" r="19"/><circle cx="87" cy="30" r="19"/>
+                <circle cx="28" cy="48" r="19"/><circle cx="102" cy="48" r="19"/>
+                <circle cx="24" cy="72" r="20"/><circle cx="106" cy="72" r="20"/>
+                <circle cx="24" cy="96" r="20"/><circle cx="106" cy="96" r="20"/>
+                <circle cx="26" cy="118" r="18"/><circle cx="104" cy="118" r="18"/>
+              </g>
+              <path d="M26 98 Q34 80 65 80 Q96 80 104 98 L112 138 L18 138 Z" fill="#181a22"/>
+              <path d="M84 82 L96 138 L88 138 L78 83 Z" fill="#ef4444"/>
+              <rect x="38" y="24" width="54" height="54" rx="22" fill="#f7c8ab"/>
+              <g fill="none" stroke-linecap="round">
+                <path d="M39 36 C26 42, 26 54, 37 60 C45 64, 26 76, 32 88 C39 98, 23 110, 31 122" stroke="#260f05" stroke-width="9.5"/>
+                <path d="M91 36 C104 42, 104 54, 93 60 C85 64, 104 76, 98 88 C91 98, 107 110, 99 122" stroke="#260f05" stroke-width="9.5"/>
+              </g>
+              <path d="M46 43 Q52 40 58 43" fill="none" stroke="#4a2210" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M72 43 Q78 40 84 43" fill="none" stroke="#4a2210" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="52" cy="52" rx="6.8" ry="7.4" fill="#ffffff"/>
+              <circle cx="52" cy="52.5" r="5" fill="#2e7d32"/>
+              <circle cx="52" cy="52.5" r="2.8" fill="#0f2e11"/>
+              <circle cx="50" cy="50" r="1.8" fill="#ffffff"/>
+              <path d="M45 48 Q52 43 59 48" fill="none" stroke="#140914" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M45 49 L42 47 M59 49 L62 47" stroke="#140914" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="78" cy="52" rx="6.8" ry="7.4" fill="#ffffff"/>
+              <circle cx="78" cy="52.5" r="5" fill="#2e7d32"/>
+              <circle cx="78" cy="52.5" r="2.8" fill="#0f2e11"/>
+              <circle cx="76" cy="50" r="1.8" fill="#ffffff"/>
+              <path d="M71 48 Q78 43 85 48" fill="none" stroke="#140914" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M71 49 L68 47 M85 49 L88 47" stroke="#140914" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="45" cy="61" rx="6" ry="2.8" fill="#ff758f" opacity="0.55"/>
+              <ellipse cx="85" cy="61" rx="6" ry="2.8" fill="#ff758f" opacity="0.55"/>
+              <path d="M58 67 Q65 73 72 67" fill="none" stroke="#c45c4c" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cena dentro do banheiro: corpo completo, em pé, coladinhas e abraçadas no primeiro beijo -->
+      <div id="bathroomKissScene" class="hidden relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-pink-400/40 bg-gradient-to-b from-slate-900 via-purple-950/70 to-slate-950 flex flex-col items-center justify-end p-4">
+        <div class="absolute top-3 px-4 py-1 rounded-full bg-pink-500/20 border border-pink-300/40 text-xs font-bold text-pink-200">
+          🚻 alguém entra e interrompe o momento
+        </div>
+        <div id="kissHeartsContainer" class="absolute inset-0 pointer-events-none z-30"></div>
+
+        <!-- Duas bonecas de corpo completo, em pé, coladinhas e abraçadas -->
+        <div class="relative z-10 flex items-end justify-center mt-6">
+          <div class="w-40 sm:w-48 float-soft">
+            <svg viewBox="0 0 220 230" class="w-full h-auto drop-shadow-[0_12px_24px_rgba(255,46,147,0.35)]">
+              <!-- Geovana à esquerda (corpo completo em pé) -->
+              <rect x="44" y="138" width="14" height="68" rx="6" fill="#1e293b"/>
+              <rect x="64" y="138" width="14" height="68" rx="6" fill="#1e293b"/>
+              <rect x="41" y="198" width="18" height="10" rx="5" fill="#f8fafc"/>
+              <rect x="63" y="198" width="18" height="10" rx="5" fill="#f8fafc"/>
+              <path d="M32 82 Q42 66 64 66 Q86 66 94 84 L96 144 L34 144 Z" fill="#181b22"/>
+              <rect x="38" y="16" width="52" height="50" rx="18" fill="#f7c8ab"/>
+              <!-- Apenas o boné da Geovana, sem volume nas laterais -->
+              <path d="M38 24 C38 4, 90 4, 90 24 Z" fill="#5d635e"/>
+              <ellipse cx="64" cy="12" rx="7.5" ry="3.2" fill="#1e201f" stroke="#d4af37" stroke-width="1.1"/>
+              <path d="M46 42 Q51 37 56 42" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M72 42 Q77 37 82 42" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="50" cy="48" rx="5" ry="2.5" fill="#ff758f" opacity="0.5"/>
+
+              <!-- Nathalya à direita (corpo completo em pé, coladinha) -->
+              <g fill="#2b1206">
+                <circle cx="152" cy="24" r="22"/><circle cx="132" cy="30" r="18"/><circle cx="172" cy="30" r="18"/>
+                <circle cx="122" cy="52" r="18"/><circle cx="184" cy="52" r="18"/>
+                <circle cx="120" cy="78" r="19"/><circle cx="186" cy="78" r="19"/>
+                <circle cx="122" cy="106" r="19"/><circle cx="184" cy="106" r="19"/>
+              </g>
+              <rect x="136" y="138" width="13" height="68" rx="6" fill="#0f172a"/>
+              <rect x="155" y="138" width="13" height="68" rx="6" fill="#0f172a"/>
+              <rect x="134" y="198" width="17" height="10" rx="5" fill="#f43f5e"/>
+              <rect x="155" y="198" width="17" height="10" rx="5" fill="#f43f5e"/>
+              <path d="M124 84 Q132 66 154 66 Q176 66 184 84 L184 144 L126 144 Z" fill="#181a22"/>
+              <path d="M168 68 L178 144 L170 144 L162 69 Z" fill="#ef4444"/>
+              <rect x="128" y="18" width="52" height="50" rx="20" fill="#f7c8ab"/>
+              <!-- Cachos laterais uniformes sem mecha alaranjada -->
+              <g fill="none" stroke-linecap="round">
+                <path d="M180 32 C192 38, 192 50, 182 56 C174 60, 192 72, 186 84 C180 94, 194 106, 186 118" stroke="#260f05" stroke-width="9"/>
+              </g>
+              <ellipse cx="142" cy="44" rx="6.2" ry="6.8" fill="#ffffff"/>
+              <circle cx="142" cy="44.5" r="4.5" fill="#2e7d32"/>
+              <circle cx="142" cy="44.5" r="2.5" fill="#0f2e11"/>
+              <path d="M136 40 Q142 35 148 40" fill="none" stroke="#140914" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="166" cy="44" rx="6.2" ry="6.8" fill="#ffffff"/>
+              <circle cx="166" cy="44.5" r="4.5" fill="#2e7d32"/>
+              <circle cx="166" cy="44.5" r="2.5" fill="#0f2e11"/>
+              <path d="M160 40 Q166 35 172 40" fill="none" stroke="#140914" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="172" cy="52" rx="5" ry="2.5" fill="#ff758f" opacity="0.55"/>
+
+              <!-- Abraço entre elas e selinho no centro -->
+              <path d="M88 92 Q112 96 132 94" fill="none" stroke="#181b22" stroke-width="11" stroke-linecap="round"/>
+              <path d="M132 100 Q110 104 88 98" fill="none" stroke="#181a22" stroke-width="10" stroke-linecap="round"/>
+              <ellipse cx="109" cy="52" rx="6.5" ry="4" fill="#fb7185"/>
+              <path d="M104 52 Q109 48 114 52" fill="none" stroke="#be123c" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cena de saída do bar e entrada no carro -->
+      <div id="exitBarCarScene" class="hidden relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-cyan-400/40 bg-gradient-to-b from-[#0d1326] via-[#17203d] to-[#0a0d18] flex flex-col items-center justify-end p-4">
+        <div class="absolute top-3 px-4 py-1 rounded-full bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-200">
+          🌃 SAINDO DO BAR • EMBARQUE NO CARRO 🚗
+        </div>
+
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 900 320" preserveAspectRatio="none">
+          <!-- Fachada do bar à esquerda -->
+          <rect x="35" y="55" width="170" height="175" rx="12" fill="#1e1530" stroke="#f472b6" stroke-width="3"/>
+          <rect x="52" y="72" width="136" height="32" rx="7" fill="#2d142c"/>
+          <text x="120" y="93" text-anchor="middle" fill="#fbcfe8" font-size="12" font-weight="bold">BAR AUGUSTA</text>
+          <rect x="92" y="122" width="56" height="108" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- Rua e faixa -->
+          <rect x="0" y="230" width="900" height="90" fill="#111626"/>
+          <line x1="0" y1="230" x2="900" y2="230" stroke="#475569" stroke-width="3"/>
+          <line x1="0" y1="276" x2="900" y2="276" stroke="#facc15" stroke-width="2.5" stroke-dasharray="22 18"/>
+        </svg>
+
+        <!-- Carro aguardando na rua -->
+        <div id="uberCarUnit" class="relative z-10 w-48 sm:w-56 self-end mr-4 sm:mr-10 mb-2 transition-all duration-500">
+          <svg viewBox="0 0 240 110" class="w-full h-auto drop-shadow-[0_10px_20px_rgba(0,0,0,0.75)]">
+            <!-- Farol e luz -->
+            <ellipse cx="226" cy="74" rx="14" ry="7" fill="#fef08a" opacity="0.35"/>
+            <!-- Corpo do carro -->
+            <path d="M24 72 L42 38 Q50 30 66 30 L152 30 Q168 30 178 44 L214 54 Q224 58 224 72 L224 84 L24 84 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+            <!-- Janelas -->
+            <path d="M52 38 L96 38 L96 56 L42 56 Z" fill="#7dd3fc" opacity="0.75"/>
+            <path d="M104 38 L148 38 L166 56 L104 56 Z" fill="#7dd3fc" opacity="0.75"/>
+            <!-- Placa / detalhe -->
+            <rect x="98" y="64" width="44" height="10" rx="3" fill="#f472b6" opacity="0.85"/>
+            <!-- Rodas -->
+            <circle cx="66" cy="86" r="16" fill="#090d16" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="66" cy="86" r="6" fill="#e2e8f0"/>
+            <circle cx="182" cy="86" r="16" fill="#090d16" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="182" cy="86" r="6" fill="#e2e8f0"/>
+          </svg>
+        </div>
+
+        <!-- Geovana e Nathalya saindo e indo até o carro -->
+        <div id="exitingCoupleUnit" class="absolute bottom-8 z-20 transition-all duration-300 flex items-end" style="left: 14%;">
+          <div class="flex flex-col items-center">
+            <div id="exitCarBubble" class="speech-bubble rounded-2xl px-3 py-1 text-xs font-bold mb-1 whitespace-nowrap">
+              Hora de ir pra casa! 🚗💕
+            </div>
+            <div class="flex items-end">
+              <!-- Geovana -->
+              <div class="w-16 sm:w-20">
+                <svg viewBox="0 0 125 140" class="w-full h-auto">
+                  <path d="M22 86 Q30 68 62.5 68 Q95 68 103 86 L110 135 L15 135 Z" fill="#181b22"/>
+                  <rect x="36" y="16" width="53" height="52" rx="18" fill="#f7c8ab"/>
+                  <path d="M36 24 C36 4, 89 4, 89 24 Z" fill="#5d635e"/>
+                  <ellipse cx="62.5" cy="12" rx="7.5" ry="3.2" fill="#1e201f" stroke="#d4af37" stroke-width="1.1"/>
+                  <path d="M44 43 Q49 38 54 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M71 43 Q76 38 81 43" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+                  <ellipse cx="46" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+                  <ellipse cx="79" cy="49" rx="5.5" ry="2.8" fill="#ff758f" opacity="0.5"/>
+                  <path d="M54 55 Q62.5 63 71 55" fill="none" stroke="#9e4736" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <!-- Nathalya -->
+              <div class="w-16 sm:w-20 -ml-2">
+                <svg viewBox="0 0 130 140" class="w-full h-auto">
+                  <g fill="#2b1206">
+                    <circle cx="65" cy="24" r="22"/><circle cx="44" cy="30" r="18"/><circle cx="86" cy="30" r="18"/>
+                    <circle cx="30" cy="50" r="18"/><circle cx="100" cy="50" r="18"/>
+                    <circle cx="28" cy="74" r="18"/><circle cx="102" cy="74" r="18"/>
+                  </g>
+                  <path d="M26 98 Q34 80 65 80 Q96 80 104 98 L112 135 L18 135 Z" fill="#181a22"/>
+                  <path d="M84 82 L96 135 L88 135 L78 83 Z" fill="#ef4444"/>
+                  <rect x="38" y="24" width="54" height="54" rx="22" fill="#f7c8ab"/>
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M39 36 C27 42, 27 54, 37 60 C45 64, 27 76, 33 88" stroke="#260f05" stroke-width="9"/>
+                    <path d="M91 36 C103 42, 103 54, 93 60 C85 64, 103 76, 97 88" stroke="#260f05" stroke-width="9"/>
+                  </g>
+                  <ellipse cx="52" cy="52" rx="6.5" ry="7" fill="#ffffff"/>
+                  <circle cx="52" cy="52.5" r="4.8" fill="#2e7d32"/>
+                  <circle cx="52" cy="52.5" r="2.6" fill="#0f2e11"/>
+                  <ellipse cx="78" cy="52" rx="6.5" ry="7" fill="#ffffff"/>
+                  <circle cx="78" cy="52.5" r="4.8" fill="#2e7d32"/>
+                  <circle cx="78" cy="52.5" r="2.6" fill="#0f2e11"/>
+                  <path d="M58 67 Q65 73 72 67" fill="none" stroke="#c45c4c" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões de ação da Etapa 3 -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="sitBarBtn" onclick="sitAtAugustaBar()" class="btn-game px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white">
+            1. sentar
+          </button>
+          <button id="orderDrinksBtn" onclick="orderAugustaDrinks()" disabled class="btn-cyan px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white">
+            2. pedir as bebidas
+          </button>
+          <button id="goBathroomBtn" onclick="geovanaGoToBathroom()" disabled class="btn-game px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white">
+            3. cerveja fez efeito, geovana quer fazer xixi
+          </button>
+          <button id="followBathroomBtn" onclick="moveNathalyaTowardsBathroom()" disabled class="btn-cyan px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white">
+            também estou apertada, vou junto
+          </button>
+        </div>
+
+        <button id="finishDateBtn" onclick="startExitBarToCar()" disabled class="btn-game px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white">
+          ir embora
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal final estilo quadrinho THE END -->
+  <div id="uberFinaleModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-md w-full rounded-2xl p-6 text-center bg-[#fffdf7] text-[#111827] border-4 border-[#111827] shadow-[8px_8px_0px_#ff2e93]">
+      <div class="inline-block px-3 py-1 rounded-md bg-[#ff2e93] text-white text-xs font-extrabold tracking-widest uppercase border-2 border-[#111827] shadow-[3px_3px_0px_#111827] mb-2">
+        CAPÍTULO 2 • final do primeiro date
+      </div>
+      <h3 class="text-4xl sm:text-5xl font-black tracking-tight text-[#111827] uppercase drop-shadow-[2px_2px_0px_#f9a8d4]">
+        THE END
+      </h3>
+      <p class="text-sm text-slate-800 font-semibold mt-3 leading-relaxed bg-pink-100/80 border-2 border-[#111827] rounded-xl p-3">
+       elas entraram no carro, foram para a casa da nathalya e desde então vivem o melhor romance de suas vidas
+      </p>
+      <div class="mt-5 flex items-center justify-center gap-3">
+        <button onclick="restartScene2()" class="px-5 py-2.5 rounded-xl font-extrabold text-sm text-white bg-[#111827] border-2 border-[#111827] shadow-[4px_4px_0px_#ff2e93] hover:translate-x-[1px] hover:translate-y-[1px] transition">
+          jogar novamente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Estado central da Cena 2
+    const state = {
+      stage: 1,
+      mallProgress: 0, // 0 a 100
+      cinemaCompleted: false,
+      seatRow: 0, // 0..3 (A..D)
+      seatCol: 0, // 0..7 (1..8)
+      targetRow: 2, // C
+      targetCol: 3, // 4 -> C4
+      quizStep: 1, // 1 = "naomi", 2 = "naomiabandone", 3 = 
+      barStep: 0, // 0 = inicial, 1 = sentadas/abraçadas, 2 = drinks, 3 = geovana no banheiro, 4 = nathalya no banheiro/beijo, 5 = saindo do bar/entrando no carro
+      nathalyaBarX: 48, // porcentagem horizontal no bar
+      exitCarX: 14 // porcentagem horizontal saindo até o carro
+    };
+
+    function setToast(msg) {
+      const el = document.getElementById('statusToast');
+      if (el) el.textContent = msg;
+    }
+
+    function goToStage(stageNum) {
+      state.stage = stageNum;
+
+      document.getElementById('stage1').classList.toggle('hidden', stageNum !== 1);
+      document.getElementById('stage2').classList.toggle('hidden', stageNum !== 2);
+      document.getElementById('stage3').classList.toggle('hidden', stageNum !== 3);
+
+      const buttons = [1, 2, 3].map((n) => document.getElementById(`stepBtn${n}`));
+      buttons.forEach((btn, idx) => {
+        if (!btn) return;
+        const active = (idx + 1) === stageNum;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-pink-500 text-white shadow'
+          : 'px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700';
+      });
+
+      if (stageNum === 1) {
+      } else if (stageNum === 2) {
+        initCinemaSeats();
+        setToast('Missão 2: Use as setas do teclado (↑ ↓ ← →) para chegar até a poltrona C4 e sentar uma ao lado da outra!');
+      } else if (stageNum === 3) {
+        setToast('Missão 3: Sentem-se abraçadas no bar na Augusta, peçam os drinks e depois vão ao banheiro para o primeiro beijo!');
+      }
+    }
+
+    // =========================================================
+    // ETAPA 1: SHOPPING
+    // =========================================================
+    function moveMallCouple(delta) {
+      state.mallProgress = Math.max(0, Math.min(100, state.mallProgress + delta * 14));
+      const leftPct = 6 + (state.mallProgress / 100) * 56;
+      const unit = document.getElementById('mallCoupleUnit');
+      if (unit) unit.style.left = `${leftPct}%`;
+
+      const remaining = Math.max(0, 100 - state.mallProgress);
+      const progText = document.getElementById('mallProgressText');
+      if (progText) {
+        progText.textContent = remaining === 0
+          ? 'Chegaram ao Cinema "A Noiva"! 🎬'
+          : `Distância até o cinema: ${remaining}%`;
+      }
+
+      const bubble = document.getElementById('mallBubble');
+      const enterBtn = document.getElementById('enterCinemaBtn');
+
+      if (state.mallProgress >= 100) {
+        if (bubble) bubble.textContent = 'Chegamos no Cinema "A Noiva"! ✨';
+        if (enterBtn) enterBtn.disabled = false;
+        setToast('Vocês chegaram ao Cinema "A Noiva"! Clique em "Entrar no Cinema A Noiva" para continuar.');
+      } else {
+        if (bubble) bubble.textContent = 'De mãos dadas até o cinema! 💕';
+        if (enterBtn) enterBtn.disabled = true;
+      }
+    }
+
+    // =========================================================
+    // ETAPA 2: CINEMA + QUIZ
+    // =========================================================
+    const rowLetters = ['A', 'B', 'C', 'D'];
+
+    function initCinemaSeats() {
+      const grid = document.getElementById('cinemaSeatsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 8; c++) {
+          const code = `${rowLetters[r]}${c + 1}`;
+          const isCurrent = (r === state.seatRow && c === state.seatCol);
+          const isTarget = (r === state.targetRow && c === state.targetCol);
+
+          const seatEl = document.createElement('div');
+          seatEl.className = [
+            'h-11 rounded-xl border text-xs font-bold flex flex-col items-center justify-center transition-all',
+            isCurrent ? 'bg-pink-500 border-white text-white scale-105 shadow-lg' :
+            isTarget ? 'bg-cyan-500/20 border-cyan-300 text-cyan-200' :
+            'bg-slate-900 border-slate-700 text-slate-400'
+          ].join(' ');
+
+          seatEl.innerHTML = `<span>${isCurrent ? '💑' : '💺'}</span><span class="text-[10px]">${code}</span>`;
+          grid.appendChild(seatEl);
+        }
+      }
+
+      const currentCode = `${rowLetters[state.seatRow]}${state.seatCol + 1}`;
+      const reached = (state.seatRow === state.targetRow && state.seatCol === state.targetCol);
+
+      const statusEl = document.getElementById('cinemaSeatStatus');
+      if (statusEl) {
+        statusEl.textContent = reached
+          ? 'Poltrona C4 alcançada! 💖'
+          : `Posição atual: ${currentCode} • Alvo: C4`;
+      }
+
+      const confirmBtn = document.getElementById('confirmSeatBtn');
+      if (confirmBtn) confirmBtn.disabled = !reached;
+    }
+
+    function moveCinemaCouple(dRow, dCol) {
+      if (state.cinemaCompleted) return;
+      state.seatRow = Math.max(0, Math.min(3, state.seatRow + dRow));
+      state.seatCol = Math.max(0, Math.min(7, state.seatCol + dCol));
+      initCinemaSeats();
+
+      if (state.seatRow === state.targetRow && state.seatCol === state.targetCol) {
+        setToast('Vocês chegaram na poltrona C4! Clique em "Sentar Juntas na C4" para assistir "A Noiva" e fazer o quiz.');
+      }
+    }
+
+    function confirmCinemaSeat() {
+      if (state.seatRow !== state.targetRow || state.seatCol !== state.targetCol) return;
+      document.getElementById('cinemaSeatingPhase').classList.add('hidden');
+      document.getElementById('cinemaQuizPhase').classList.remove('hidden');
+      document.getElementById('cinemaQuizPhase').classList.add('flex');
+      document.getElementById('cinemaMissionTitle').textContent = 'sentadas, assistindo o filme e a nathalya nao cala a boca';
+      setToast('Vocês sentaram juntas com pipoca! Agora a Nathalya precisa responder ao quiz para avançar.');
+      const input = document.getElementById('quizAnswerInput');
+      if (input) input.focus();
+    }
+
+    function submitCinemaQuiz() {
+      const input = document.getElementById('quizAnswerInput');
+      const feedback = document.getElementById('quizFeedback');
+      const geoBubble = document.getElementById('geoQuizBubble');
+      const natBubble = document.getElementById('natQuizBubble');
+      const promptLabel = document.getElementById('quizPromptLabel');
+      const badge = document.getElementById('quizStepBadge');
+      const nextWrap = document.getElementById('goToBarBtnWrap');
+
+      if (!input || !feedback) return;
+      const val = input.value.trim().toLowerCase();
+
+      if (state.quizStep === 1) {
+        if (val === 'quem é?' || val === 'quem e?' || val === 'quem é' || val === 'quem e') {
+          state.quizStep = 2;
+          input.value = '';
+          if (natBubble) {
+            natBubble.textContent = 'quem é?';
+            natBubble.classList.remove('hidden');
+          }
+          if (geoBubble) geoBubble.textContent = 'naomi';
+          if (promptLabel) promptLabel.textContent = 'geovana diz "naomi" — responda ela';
+          if (badge) badge.textContent = 'Passo 2/2';
+          feedback.className = 'text-xs text-emerald-300 min-h-[18px]';
+        } else {
+          feedback.className = 'text-xs text-rose-300 min-h-[18px]';
+          input.classList.add('shake-wrong');
+          setTimeout(() => input.classList.remove('shake-wrong'), 320);
+        }
+      } else if (state.quizStep === 2) {
+        if (val === 'que naomi?' || val === 'que naomi') {
+          state.quizStep = 3;
+          state.cinemaCompleted = true;
+          input.value = '';
+          input.disabled = true;
+          if (geoBubble) geoBubble.textContent = 'naomiabandone';
+          if (natBubble) natBubble.textContent = 'que naomi?';
+          if (promptLabel) promptLabel.textContent = 'geovana manda "naomiabandone"!';
+          feedback.className = 'text-xs text-emerald-300 font-semibold min-h-[18px]';
+          feedback.textContent = 'onwti momo, que fofinha';
+          if (nextWrap) nextWrap.classList.remove('hidden');
+          setToast('bora pro bar');
+        } else {
+          feedback.className = 'text-xs text-rose-300 min-h-[18px]';
+          feedback.textContent = 'que falta de educação, responda ela';
+          input.classList.add('shake-wrong');
+          setTimeout(() => input.classList.remove('shake-wrong'), 320);
+        }
+      }
+    }
+
+    // =========================================================
+    // ETAPA 3: BAR NA AUGUSTA, BANHEIRO E PRIMEIRO BEIJO
+    // =========================================================
+    function sitAtAugustaBar() {
+      state.barStep = 1;
+      const geoUnit = document.getElementById('barGeovanaUnit');
+      const natUnit = document.getElementById('barNathalyaUnit');
+      const hugArm = document.getElementById('geoHugArmBar');
+      const geoBubble = document.getElementById('geoBarBubble');
+      const natBubble = document.getElementById('natBarBubble');
+
+      if (geoUnit) geoUnit.style.left = '25%';
+      if (natUnit) {
+        state.nathalyaBarX = 36;
+        natUnit.style.left = `${state.nathalyaBarX}%`;
+      }
+      if (hugArm) hugArm.classList.remove('hidden');
+      if (geoBubble) geoBubble.textContent = 'to apaixonada já';
+      if (natBubble) natBubble.textContent = 'você é tão linda';
+
+      document.getElementById('sitBarBtn').disabled = true;
+      document.getElementById('orderDrinksBtn').disabled = false;
+      document.getElementById('barStepCounter').textContent = 'Etapa 2/4';
+      document.getElementById('barMissionTitle').textContent = 'Vocês sentaram abraçadas! Agora peçam os drinks.';
+      setToast('Vocês estão sentadas bem próximas e abraçadas! Clique em "Pedir Drinks".');
+    }
+
+    function orderAugustaDrinks() {
+      state.barStep = 2;
+      const drinks = document.getElementById('drinksOnTable');
+      const geoBubble = document.getElementById('geoBarBubble');
+      const natBubble = document.getElementById('natBarBubble');
+
+      if (drinks) drinks.classList.remove('hidden');
+      if (geoBubble) geoBubble.textContent = 'quero uma cerveja e um dry martini';
+      if (natBubble) natBubble.textContent = 'ta querendo me embebedar?';
+
+      document.getElementById('orderDrinksBtn').disabled = true;
+      document.getElementById('goBathroomBtn').disabled = false;
+      document.getElementById('barStepCounter').textContent = 'Etapa 3/4';
+      document.getElementById('barMissionTitle').textContent = 'Drinks na mesa! Agora a Geovana vai avisar que vai ao banheiro.';
+      setToast('Drinks pedidos! Clique em "Geovana Ir ao Banheiro" para ela ir até a porta.');
+    }
+
+    function geovanaGoToBathroom() {
+      state.barStep = 3;
+      const geoUnit = document.getElementById('barGeovanaUnit');
+      const hugArm = document.getElementById('geoHugArmBar');
+      const geoBubble = document.getElementById('geoBarBubble');
+      const natBubble = document.getElementById('natBarBubble');
+
+      if (hugArm) hugArm.classList.add('hidden');
+      if (geoUnit) geoUnit.style.left = '66%';
+      if (geoBubble) geoBubble.textContent = 'to muito apertada';
+      if (natBubble) natBubble.textContent = 'eu também';
+
+      document.getElementById('goBathroomBtn').disabled = true;
+      document.getElementById('followBathroomBtn').disabled = false;
+      document.getElementById('barStepCounter').textContent = 'Etapa 4/4';
+      document.getElementById('barMissionTitle').textContent = 'Use → (ou clique em Seguir) para a Nathalya alcançar a Geovana no banheiro!';
+      setToast('A Geovana foi até a porta do banheiro! Use a seta → do teclado ou o botão "Seguir" para levar a Nathalya até lá.');
+    }
+
+    function moveNathalyaTowardsBathroom(dir = 1) {
+      if (state.barStep !== 3) return;
+      state.nathalyaBarX = Math.max(20, Math.min(72, state.nathalyaBarX + dir * 9));
+      const natUnit = document.getElementById('barNathalyaUnit');
+      if (natUnit) natUnit.style.left = `${state.nathalyaBarX}%`;
+
+      if (state.nathalyaBarX >= 68) {
+        enterBarBathroom();
+      }
+    }
+
+    function enterBarBathroom() {
+      state.barStep = 4;
+      document.getElementById('followBathroomBtn').disabled = true;
+      document.getElementById('barMainScene').classList.add('hidden');
+      document.getElementById('bathroomKissScene').classList.remove('hidden');
+      document.getElementById('bathroomKissScene').classList.add('flex');
+      document.getElementById('barMissionTitle').textContent = 'nathalya ataca geovana e da o primeiro beijo nela 💋💖';
+      document.getElementById('finishDateBtn').disabled = false;
+
+      setToast('Dentro do banheiro! Vocês estão em pé, coladinhas e abraçadas no primeiro beijo. Quando quiser, saiam do bar para entrar no carro!');
+      spawnKissHeartsBurst();
+    }
+
+    function startExitBarToCar() {
+      state.barStep = 5;
+      state.exitCarX = 14;
+      document.getElementById('finishDateBtn').disabled = true;
+
+      document.getElementById('bathroomKissScene').classList.add('hidden');
+      document.getElementById('bathroomKissScene').classList.remove('flex');
+      document.getElementById('exitBarCarScene').classList.remove('hidden');
+      document.getElementById('exitBarCarScene').classList.add('flex');
+
+      const coupleEl = document.getElementById('exitingCoupleUnit');
+      if (coupleEl) {
+        coupleEl.classList.remove('opacity-0');
+        coupleEl.style.left = `${state.exitCarX}%`;
+      }
+      const bubble = document.getElementById('exitCarBubble');
+      if (bubble) bubble.textContent = 'aquele ali é nosso uber';
+
+      document.getElementById('barMissionTitle').textContent = 'fim do date no bar';
+      setToast('Vocês saíram do bar! Aperte → (ou clique na cena) para caminharem até o carro e entrarem.');
+    }
+
+    function stepExitToCar(dir = 1) {
+      if (state.barStep !== 5) return;
+      state.exitCarX = Math.max(10, Math.min(54, state.exitCarX + dir * 11));
+      const coupleEl = document.getElementById('exitingCoupleUnit');
+      if (coupleEl) coupleEl.style.left = `${state.exitCarX}%`;
+
+      if (state.exitCarX >= 52) {
+        boardCarAndShowEndComic();
+      }
+    }
+
+    function boardCarAndShowEndComic() {
+      state.barStep = 6;
+      const coupleEl = document.getElementById('exitingCoupleUnit');
+      const bubble = document.getElementById('exitCarBubble');
+      if (bubble) bubble.textContent = 'Entramos no carro! ✨';
+      if (coupleEl) coupleEl.classList.add('opacity-0');
+
+      setTimeout(() => {
+        openUberFinaleModal();
+      }, 420);
+    }
+
+    function spawnKissHeartsBurst() {
+      const container = document.getElementById('kissHeartsContainer');
+      if (!container) return;
+
+      const emojis = ['💖', '💋', '💕', '✨', '❤️'];
+      for (let i = 0; i < 16; i++) {
+        setTimeout(() => {
+          const h = document.createElement('span');
+          h.className = 'kiss-heart text-xl sm:text-2xl';
+          h.textContent = emojis[i % emojis.length];
+          h.style.left = `${35 + Math.random() * 30}%`;
+          h.style.bottom = `${18 + Math.random() * 25}%`;
+          container.appendChild(h);
+          setTimeout(() => h.remove(), 1800);
+        }, i * 130);
+      }
+    }
+
+    function openUberFinaleModal() {
+      const modal = document.getElementById('uberFinaleModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function restartScene2() {
+      state.mallProgress = 0;
+      state.cinemaCompleted = false;
+      state.seatRow = 0;
+      state.seatCol = 0;
+      state.quizStep = 1;
+      state.barStep = 0;
+      state.nathalyaBarX = 48;
+      state.exitCarX = 14;
+
+      document.getElementById('uberFinaleModal').classList.add('hidden');
+      document.getElementById('mallCoupleUnit').style.left = '6%';
+      document.getElementById('mallProgressText').textContent = 'Distância até o cinema: 100%';
+      document.getElementById('mallBubble').textContent = 'de mãos dadas até o cinema! 💕';
+      document.getElementById('enterCinemaBtn').disabled = true;
+
+      document.getElementById('cinemaSeatingPhase').classList.remove('hidden');
+      document.getElementById('cinemaQuizPhase').classList.add('hidden');
+      document.getElementById('cinemaQuizPhase').classList.remove('flex');
+      document.getElementById('quizAnswerInput').disabled = false;
+      document.getElementById('quizAnswerInput').value = '';
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('goToBarBtnWrap').classList.add('hidden');
+      document.getElementById('geoQuizBubble').textContent = 'toc toc';
+      const natBubbleReset = document.getElementById('natQuizBubble');
+      if (natBubbleReset) {
+        natBubbleReset.textContent = 'quem é?';
+        natBubbleReset.classList.add('hidden');
+      }
+      document.getElementById('quizPromptLabel').textContent = 'responda o toc toc';
+      document.getElementById('quizStepBadge').textContent = 'Passo 1/2';
+
+      document.getElementById('barMainScene').classList.remove('hidden');
+      document.getElementById('bathroomKissScene').classList.add('hidden');
+      document.getElementById('bathroomKissScene').classList.remove('flex');
+      document.getElementById('exitBarCarScene').classList.add('hidden');
+      document.getElementById('exitBarCarScene').classList.remove('flex');
+      const exitCouple = document.getElementById('exitingCoupleUnit');
+      if (exitCouple) {
+        exitCouple.classList.remove('opacity-0');
+        exitCouple.style.left = '14%';
+      }
+      document.getElementById('drinksOnTable').classList.add('hidden');
+      document.getElementById('geoHugArmBar').classList.add('hidden');
+      document.getElementById('barGeovanaUnit').style.left = '26%';
+      document.getElementById('barNathalyaUnit').style.left = '48%';
+      document.getElementById('geoBarBubble').textContent = 'Chegamos na Augusta! Bora sentar? ✨';
+      document.getElementById('natBarBubble').textContent = 'Bora! 💕';
+      document.getElementById('barStepCounter').textContent = 'Etapa 1/4';
+      document.getElementById('barMissionTitle').textContent = 'Sentem nas cadeiras do bar e peçam os drinks!';
+
+      document.getElementById('sitBarBtn').disabled = false;
+      document.getElementById('orderDrinksBtn').disabled = true;
+      document.getElementById('goBathroomBtn').disabled = true;
+      document.getElementById('followBathroomBtn').disabled = true;
+      document.getElementById('finishDateBtn').disabled = true;
+
+      goToStage(1);
+    }
+
+    // Controle global por teclado
+    window.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+      if (state.stage === 1) {
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          e.preventDefault();
+          moveMallCouple(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          e.preventDefault();
+          moveMallCouple(-1);
+        }
+      } else if (state.stage === 2 && !state.cinemaCompleted) {
+        if (e.key === 'ArrowUp') { e.preventDefault(); moveCinemaCouple(-1, 0); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); moveCinemaCouple(1, 0); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); moveCinemaCouple(0, -1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); moveCinemaCouple(0, 1); }
+      } else if (state.stage === 3 && state.barStep === 3) {
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          e.preventDefault();
+          moveNathalyaTowardsBathroom(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          e.preventDefault();
+          moveNathalyaTowardsBathroom(-1);
+        }
+      } else if (state.stage === 3 && state.barStep === 5) {
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          e.preventDefault();
+          stepExitToCar(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          e.preventDefault();
+          stepExitToCar(-1);
+        }
+      }
+    });
+
+    // Inicialização segura
+    window.addEventListener('DOMContentLoaded', () => {
+      initCinemaSeats();
+      goToStage(1);
+      const exitScene = document.getElementById('exitBarCarScene');
+      if (exitScene) {
+        exitScene.addEventListener('click', () => {
+          if (state.barStep === 5) stepExitToCar(1);
+        });
+      }
+    });
+
+    // CONTINUAR MÚSICA DA CENA ANTERIOR
+const bgMusicPlayer = document.getElementById('bgMusicPlayer');
+
+if (bgMusicPlayer) {
+  bgMusicPlayer.addEventListener('loadedmetadata', () => {
+    const tempoSalvo = sessionStorage.getItem('musicaTempo');
+
+    if (tempoSalvo !== null) {
+      bgMusicPlayer.currentTime = Number(tempoSalvo);
+      sessionStorage.removeItem('musicaTempo');
+    }
+
+    bgMusicPlayer.play().catch(() => {
+      console.log('Aguardando interação para tocar música.');
+    });
+  });
+}
+  </script>
+</body>
+</html>
