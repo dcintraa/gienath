@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>gigi e nath</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- Tailwind CSS para estrutura responsiva e utilitários rápidos -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte estilizada estilo jogo/cartoon -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+        html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+}
+
+    html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+}
+    :root {
+      --neon-pink: #ff2e93;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #b829ea;
+      --dark-night: #0b0c16;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', sans-serif;
+      background-color: var(--dark-night);
+      color: #ffffff;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Fundo urbano noturno estilizado com luzes bokeh */
+    .night-street-bg {
+      background: radial-gradient(circle at 20% 25%, rgba(255, 190, 92, 0.18) 0%, transparent 35%),
+                  radial-gradient(circle at 80% 20%, rgba(255, 75, 110, 0.2) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 80%, rgba(88, 101, 242, 0.22) 0%, transparent 50%),
+                  linear-gradient(180deg, #090a12 0%, #141729 55%, #1d2033 100%);
+    }
+
+    /* Silhueta de prédios e luzes da cidade no fundo */
+    .city-skyline {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(4px);
+      opacity: 0.55;
+      animation: floatBokeh 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBokeh {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-12px) scale(1.08); }
+    }
+
+    /* Linha divisória neon no centro da tela */
+    .neon-divider {
+      background: linear-gradient(180deg, var(--neon-cyan) 0%, var(--neon-purple) 50%, var(--neon-pink) 100%);
+      box-shadow: 0 0 14px var(--neon-cyan), 0 0 28px var(--neon-pink);
+    }
+
+    /* Título estilo arcade/Roblox neon */
+    .game-title {
+      text-shadow: 0 3px 0 #4a0e4e, 0 0 18px rgba(255, 46, 147, 0.85), 0 0 32px rgba(184, 41, 234, 0.6);
+      letter-spacing: 1px;
+    }
+
+    /* Cartão interativo de Swipe */
+    .swipe-card {
+      touch-action: none; /* Impede scroll da página ao arrastar no celular */
+      cursor: grab;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 46, 147, 0.35);
+    }
+
+    .swipe-card.dragging {
+      cursor: grabbing;
+      transition: none; /* Remove atraso enquanto o dedo/mouse move o cartão */
+    }
+
+    /* Botão estilo game bubble/3D */
+    .btn-match {
+      background: linear-gradient(180deg, #ff6bb5 0%, #e6227a 100%);
+      border: 2px solid #ffb3d9;
+      box-shadow: 0 5px 0 #8f0d47, 0 8px 20px rgba(255, 46, 147, 0.5);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.2s ease;
+    }
+
+    .btn-match:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-match:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #8f0d47, 0 4px 10px rgba(255, 46, 147, 0.4);
+    }
+
+    .btn-match:disabled {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      border-color: #bbf7d0;
+      box-shadow: 0 4px 0 #14532d;
+      cursor: default;
+    }
+
+    /* Badges dos nomes estilo HUD de jogo */
+    .hud-badge {
+      background: rgba(18, 22, 41, 0.85);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .hud-name-cyan {
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+
+    .hud-name-pink {
+      background: linear-gradient(90deg, #ec4899, #f43f5e);
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.6);
+    }
+
+    /* Animação suave de flutuação das personagens */
+    @keyframes idleCharacter {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .character-float {
+      animation: idleCharacter 3.4s ease-in-out infinite;
+    }
+
+    .character-float-delayed {
+      animation: idleCharacter 3.8s ease-in-out 0.7s infinite;
+    }
+
+    /* Animação do modal final */
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      75% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-pop {
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* Animação de pegadinha quando tenta deslizar para a esquerda */
+    @keyframes prankWiggle {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      20% { transform: translateX(-18px) rotate(-10deg); }
+      45% { transform: translateX(16px) rotate(8deg); }
+      70% { transform: translateX(-10px) rotate(-5deg); }
+      85% { transform: translateX(8px) rotate(4deg); }
+    }
+
+    .prank-wiggle {
+      animation: prankWiggle 0.45s ease-in-out;
+    }
+
+    /* Cenário detalhado de quarto (lado da Geovana) e sala (lado da Nathalya) */
+    .room-scene-geovana {
+      background: linear-gradient(180deg, #171426 0%, #221c36 62%, #181326 100%);
+    }
+
+    .room-scene-nathalya {
+      background: linear-gradient(180deg, #131b26 0%, #1c2738 62%, #121924 100%);
+    }
+  </style>
+</head>
+<body class="night-street-bg relative flex flex-col justify-between">
+
+  <!-- Canvas para partículas de confete e corações na celebração -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Fundo ilustrado com luzes bokeh da rua à noite -->
+  <div class="city-skyline" id="skylineContainer">
+    <!-- Prédios estilizados em SVG no fundo -->
+    <svg class="absolute bottom-0 w-full h-3/5 opacity-30" viewBox="0 0 1200 400" preserveAspectRatio="none">
+      <rect x="20" y="80" width="110" height="320" fill="#070811" rx="4"/>
+      <rect x="150" y="30" width="140" height="370" fill="#0a0c1a" rx="4"/>
+      <rect x="310" y="120" width="95" height="280" fill="#06070f" rx="4"/>
+      <rect x="430" y="60" width="130" height="340" fill="#0b0e1e" rx="4"/>
+      <rect x="640" y="50" width="150" height="350" fill="#090b18" rx="4"/>
+      <rect x="810" y="110" width="110" height="290" fill="#060812" rx="4"/>
+      <rect x="940" y="40" width="130" height="360" fill="#0a0d1c" rx="4"/>
+      <rect x="1090" y="95" width="95" height="305" fill="#070914" rx="4"/>
+      <!-- Luzes de janela quentes -->
+      <rect x="175" y="60" width="14" height="18" fill="#fbbf24" opacity="0.5"/>
+      <rect x="210" y="95" width="14" height="18" fill="#fbbf24" opacity="0.35"/>
+      <rect x="670" y="85" width="16" height="20" fill="#fb7185" opacity="0.45"/>
+      <rect x="975" y="80" width="15" height="18" fill="#38bdf8" opacity="0.45"/>
+    </svg>
+  </div>
+
+  <!-- MÚSICA DE FUNDO: Coloque o arquivo "musica.mp3" na mesma pasta do seu index.html -->
+  <audio id="bgMusicPlayer" src="musica.mp3" autoplay loop preload="auto"></audio>
+
+  <!-- Cabeçalho Central Flutuante (Título e Instrução sobre a cena) -->
+  <header class="absolute top-2 sm:top-4 left-1/2 -translate-x-1/2 z-30 px-4 text-center pointer-events-none">
+    <div class="inline-block">
+      <h1 class="game-title text-2xl sm:text-4xl md:text-5xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-white via-pink-100 to-pink-400">
+        ep 1! 💖
+    </div>
+  </header>
+
+  <!-- Área Principal Dividida (50% Geovana / 50% Nathalya) -->
+  <main class="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-2 w-full h-full overflow-hidden">
+
+    <!-- Linha Divisória Central Neon (Vertical no Desktop, Horizontal no Mobile) -->
+    <div class="neon-divider hidden md:block absolute left-1/2 top-0 bottom-0 w-1 -translate-x-1/2 z-20 pointer-events-none"></div>
+    <div class="neon-divider md:hidden absolute top-1/2 left-0 right-0 h-1 -translate-y-1/2 z-20 pointer-events-none"></div>
+
+    <!-- =========================================================
+         LADO ESQUERDO: GEOVANA
+    ========================================================== -->
+    <section id="sideGeovana" class="room-scene-geovana relative flex flex-col justify-between items-center p-3 sm:p-6 overflow-hidden">
+      <!-- Quarto detalhado com janela, cortinas, cabeceira, cama, edredom, travesseiros, tapete e abajur -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-75 z-0" viewBox="0 0 640 520" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="geoFloorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2b2138"/>
+            <stop offset="100%" stop-color="#171121"/>
+          </linearGradient>
+          <linearGradient id="geoBedCover" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5c467a"/>
+            <stop offset="100%" stop-color="#3c2c54"/>
+          </linearGradient>
+          <linearGradient id="geoLampGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Parede e piso de madeira -->
+        <rect x="0" y="0" width="640" height="388" fill="#211b33"/>
+        <rect x="0" y="388" width="640" height="132" fill="url(#geoFloorGrad)"/>
+        <line x1="0" y1="388" x2="640" y2="388" stroke="#5b4978" stroke-width="3"/>
+        <line x1="0" y1="422" x2="640" y2="422" stroke="#352847" stroke-width="2"/>
+        <line x1="0" y1="464" x2="640" y2="464" stroke="#2d213d" stroke-width="2"/>
+
+        <!-- Tapete felpudo no chão -->
+        <ellipse cx="320" cy="442" rx="185" ry="34" fill="#3a2c4f" stroke="#6c548f" stroke-width="2"/>
+        <ellipse cx="320" cy="442" rx="158" ry="24" fill="none" stroke="#9d7ec9" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6"/>
+
+        <!-- Janela com cortinas, estrelas e lua -->
+        <rect x="44" y="54" width="150" height="172" rx="12" fill="#0b1021" stroke="#6b598a" stroke-width="5"/>
+        <circle cx="92" cy="96" r="14" fill="#fef08a" opacity="0.8"/>
+        <circle cx="152" cy="84" r="2.2" fill="#ffffff" opacity="0.8"/>
+        <circle cx="166" cy="116" r="1.8" fill="#fde68a" opacity="0.7"/>
+        <circle cx="80" cy="148" r="2" fill="#ffffff" opacity="0.6"/>
+        <line x1="119" y1="54" x2="119" y2="226" stroke="#6b598a" stroke-width="4"/>
+        <line x1="44" y1="140" x2="194" y2="140" stroke="#6b598a" stroke-width="4"/>
+        <!-- Cortinas laterais -->
+        <path d="M36 46 L72 46 Q66 140 76 234 L36 234 Z" fill="#4c3969"/>
+        <path d="M202 46 L166 46 Q172 140 162 234 L202 234 Z" fill="#4c3969"/>
+        <rect x="30" y="42" width="178" height="8" rx="4" fill="#846da8"/>
+
+        <!-- Criado-mudo e abajur com luz quente -->
+        <rect x="206" y="322" width="54" height="66" rx="6" fill="#36294a" stroke="#594578" stroke-width="2"/>
+        <line x1="222" y1="354" x2="244" y2="354" stroke="#8c73b0" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="194,316 272,316 254,274 212,274" fill="#fbbf24" opacity="0.75"/>
+        <polygon points="194,316 272,316 320,392 146,392" fill="url(#geoLampGlow)"/>
+        <rect x="229" y="316" width="8" height="10" fill="#6b598a"/>
+
+        <!-- Cama com cabeceira estofada, travesseiros e edredom dobrado -->
+        <rect x="272" y="196" width="322" height="192" rx="14" fill="#2f2342" stroke="#685287" stroke-width="3"/>
+        <rect x="284" y="208" width="298" height="68" rx="10" fill="#453461"/>
+        <!-- Travesseiros -->
+        <rect x="302" y="246" width="118" height="42" rx="11" fill="#e2d9f3" opacity="0.88"/>
+        <rect x="438" y="246" width="118" height="42" rx="11" fill="#cfc2eb" opacity="0.85"/>
+        <!-- Colchão e edredom -->
+        <rect x="278" y="284" width="310" height="104" rx="10" fill="url(#geoBedCover)"/>
+        <path d="M278 308 Q433 298 588 308 L588 336 Q433 326 278 336 Z" fill="#7c60a3" opacity="0.75"/>
+        <rect x="268" y="368" width="16" height="26" rx="4" fill="#241a33"/>
+        <rect x="582" y="368" width="16" height="26" rx="4" fill="#241a33"/>
+      </svg>
+
+      <!-- Área Central do Lado da Geovana: Personagem + Cartão de Match -->
+      <div class="relative z-10 flex-1 w-full max-w-md flex items-center justify-center">
+        <!-- Avatar Estilizado da Geovana (segurando e mexendo no celular) -->
+        <div class="character-float w-44 sm:w-64 md:w-72 flex-shrink-0 -ml-10 sm:-ml-16 pointer-events-none">
+          <svg viewBox="0 0 260 310" class="w-full h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.7)]">
+            <defs>
+              <linearGradient id="geoSkin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffdfc9"/>
+                <stop offset="100%" stop-color="#f2b896"/>
+              </linearGradient>
+              <linearGradient id="geoHoodie" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2c303a"/>
+                <stop offset="100%" stop-color="#14161c"/>
+              </linearGradient>
+              <linearGradient id="geoCap" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5d635e"/>
+                <stop offset="100%" stop-color="#383c39"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Corpo / Moletom Preto -->
+            <path d="M55 215 Q65 182 130 182 Q195 182 205 215 L220 310 L40 310 Z" fill="url(#geoHoodie)"/>
+            <!-- Capuz dobrado -->
+            <path d="M78 184 Q130 212 182 184 Q175 204 130 206 Q85 204 78 184 Z" fill="#1b1d24"/>
+            <!-- Cordões do moletom -->
+            <line x1="112" y1="202" x2="110" y2="245" stroke="#3f4452" stroke-width="4" stroke-linecap="round"/>
+            <line x1="148" y1="202" x2="150" y2="245" stroke="#3f4452" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Pescoço -->
+            <rect x="110" y="160" width="40" height="30" rx="12" fill="#e5a785"/>
+
+            <!-- Orelhas -->
+            <circle cx="72" cy="118" r="14" fill="#f2b896"/>
+            <circle cx="188" cy="118" r="14" fill="#f2b896"/>
+            <!-- Brinco de argola prata na orelha esquerda -->
+            <circle cx="70" cy="133" r="7" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+            <circle cx="70" cy="142" r="2.5" fill="#ffffff"/>
+
+            <!-- Cabeça estilo Roblox fofo (arredondada) -->
+            <rect x="74" y="54" width="112" height="116" rx="36" fill="url(#geoSkin)"/>
+
+            <!-- Cabelo castanho ondulado saindo do boné -->
+            <path d="M68 95 Q62 68 85 58 Q130 45 175 58 Q198 68 192 95 Q186 78 172 82 Q155 65 130 76 Q105 65 88 82 Q74 78 68 95 Z" fill="#542a16"/>
+            <!-- Mechas onduladas na testa -->
+            <path d="M92 66 Q102 84 114 72 Q122 86 134 70 Q146 84 158 72" fill="none" stroke="#6b371e" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- Boné Cinza Escuro -->
+            <path d="M74 68 C74 24, 186 24, 186 68 Z" fill="url(#geoCap)"/>
+            <!-- Aba do boné -->
+            <path d="M72 66 Q130 52 188 66 Q192 75 130 68 Q68 75 72 66 Z" fill="#2c302d"/>
+            <!-- Emblema dourado/escuro no boné -->
+            <ellipse cx="130" cy="43" rx="18" ry="8" fill="#1e201f" stroke="#d4af37" stroke-width="1.5"/>
+
+            <!-- Sobrancelhas (com risquinho estilizado) -->
+            <path d="M90 92 Q104 86 116 92" fill="none" stroke="#3b1d0e" stroke-width="5" stroke-linecap="round"/>
+            <line x1="97" y1="86" x2="95" y2="95" stroke="#f8ceb4" stroke-width="2.5"/>
+            <path d="M144 92 Q156 86 170 92" fill="none" stroke="#3b1d0e" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Olhos felizes fechados sorrindo -->
+            <path d="M90 110 Q103 98 116 110" fill="none" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M144 110 Q157 98 170 110" fill="none" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>
+
+            <!-- Bochechas coradas e sardas -->
+            <ellipse cx="95" cy="124" rx="13" ry="7" fill="#ff7b7b" opacity="0.45"/>
+            <ellipse cx="165" cy="124" rx="13" ry="7" fill="#ff7b7b" opacity="0.45"/>
+            <circle cx="115" cy="121" r="1.5" fill="#b86b4b"/>
+            <circle cx="123" cy="119" r="1.5" fill="#b86b4b"/>
+            <circle cx="130" cy="122" r="1.5" fill="#b86b4b"/>
+            <circle cx="138" cy="119" r="1.5" fill="#b86b4b"/>
+            <circle cx="145" cy="121" r="1.5" fill="#b86b4b"/>
+
+            <!-- Sorriso aberto brilhante -->
+            <path d="M108 136 Q130 140 152 136 Q148 156 130 156 Q112 156 108 136 Z" fill="#ffffff" stroke="#c97a63" stroke-width="2"/>
+
+            <!-- Mãos segurando o smartphone e deslizando no app -->
+            <g transform="rotate(-10 170 245)">
+              <rect x="148" y="210" width="46" height="76" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+              <rect x="153" y="217" width="36" height="62" rx="6" fill="#312e81"/>
+              <rect x="158" y="223" width="26" height="34" rx="4" fill="#fdf2f8"/>
+              <circle cx="171" cy="268" r="5" fill="#ff2e93"/>
+              <!-- Câmeras estilo iPhone -->
+              <circle cx="160" cy="222" r="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+              <circle cx="160" cy="230" r="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+              <circle cx="167" cy="226" r="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+            </g>
+            <!-- Mão esquerda segurando e dedo direito deslizando na tela -->
+            <rect x="138" y="236" width="26" height="22" rx="10" fill="#f2b896"/>
+            <path d="M188 242 Q204 234 214 238" fill="none" stroke="#ffdfc9" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Cartão Interativo de Swipe (Na tela da Geovana) -->
+        <div class="relative z-10 -ml-4 sm:-ml-6">
+          <div id="cardGeovana" data-player="geovana" class="swipe-card relative w-32 sm:w-40 h-44 sm:h-52 rounded-2xl bg-gradient-to-b from-white to-pink-50 text-slate-900 p-2 flex flex-col justify-between border-2 border-pink-300">
+            <div class="like-stamp opacity-0 transition-opacity duration-150 absolute top-3 left-3 z-20 border-2 border-emerald-500 bg-emerald-500/20 text-emerald-600 font-bold text-xs px-2 py-0.5 rounded-md -rotate-12">
+              LIKE ❤️
+            </div>
+            <div class="nope-stamp opacity-0 transition-opacity duration-150 absolute top-3 right-2 z-20 border-2 border-amber-500 bg-amber-400 text-slate-950 font-bold text-[10px] px-1.5 py-0.5 rounded-md rotate-6 shadow">
+              🚫 SEM FUGA!
+            </div>
+
+            <!-- Retrato fiel da Nathalya no cartão da Geovana -->
+            <div class="w-full h-28 sm:h-32 rounded-xl bg-gradient-to-b from-slate-900 via-slate-800 to-rose-950/60 flex items-end justify-center overflow-hidden relative shadow-inner">
+              <!-- Luzes bokeh urbanas no fundo do retrato -->
+              <span class="absolute top-2 left-3 w-3 h-3 rounded-full bg-amber-300/65 blur-[1px]"></span>
+              <span class="absolute top-5 right-3 w-2.5 h-2.5 rounded-full bg-rose-400/60 blur-[1px]"></span>
+              <span class="absolute bottom-7 left-2 w-2 h-2 rounded-full bg-sky-400/50 blur-[1px]"></span>
+
+              <!-- FOTO DA NATHALYA: Coloque o arquivo "nathalya.jpg" na mesma pasta do seu index.html -->
+              <img
+                id="photoNathalya"
+                src="nathalya.jpg"
+                alt="Foto da Nathalya"
+                onerror="this.classList.add('hidden'); document.getElementById('svgPhotoNathalya').classList.remove('hidden');"
+                class="w-full h-full object-cover object-top"
+              />
+
+              <!-- Ilustração SVG de reserva (aparece automaticamente caso o arquivo nathalya.jpg ainda não esteja na pasta) -->
+              <svg id="svgPhotoNathalya" viewBox="0 0 180 180" class="hidden w-full h-full">
+                <defs>
+                  <radialGradient id="cardNatSkin" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#ffe8d6"/>
+                    <stop offset="75%" stop-color="#f5c4a6"/>
+                    <stop offset="100%" stop-color="#e3a684"/>
+                  </radialGradient>
+                  <linearGradient id="cardNatJacket" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#323542"/>
+                    <stop offset="100%" stop-color="#121318"/>
+                  </linearGradient>
+                  <linearGradient id="cardNatBag" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ef4444"/>
+                    <stop offset="100%" stop-color="#991b1b"/>
+                  </linearGradient>
+                  <linearGradient id="cardCurlShine" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a8623c"/>
+                    <stop offset="100%" stop-color="#693318"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Massa 100% cacheada de fundo -->
+                <g fill="#2b1206">
+                  <circle cx="90" cy="36" r="24"/><circle cx="66" cy="42" r="20"/><circle cx="114" cy="42" r="20"/>
+                  <circle cx="48" cy="58" r="19"/><circle cx="132" cy="58" r="19"/>
+                  <circle cx="42" cy="80" r="20"/><circle cx="138" cy="80" r="20"/>
+                  <circle cx="38" cy="105" r="21"/><circle cx="142" cy="105" r="21"/>
+                  <circle cx="36" cy="132" r="22"/><circle cx="144" cy="132" r="22"/>
+                  <circle cx="38" cy="160" r="22"/><circle cx="142" cy="160" r="22"/>
+                </g>
+
+                <!-- Jaqueta de couro preta e bolsa vermelha -->
+                <path d="M35 148 Q45 124 90 124 Q135 124 145 148 L155 180 L25 180 Z" fill="url(#cardNatJacket)"/>
+                <path d="M72 126 L108 126 L102 180 L78 180 Z" fill="#0f1015"/>
+                <path d="M122 127 L136 180 L126 180 L114 128 Z" fill="url(#cardNatBag)"/>
+
+                <!-- Pescoço e Cabeça -->
+                <rect x="78" y="106" width="24" height="22" rx="8" fill="#eab291"/>
+                <rect x="52" y="36" width="76" height="78" rx="34" fill="url(#cardNatSkin)"/>
+
+                <!-- Cachos -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M54 54 C42 60, 42 72, 52 78 C60 82, 42 94, 48 106 C54 116, 38 128, 46 142 C52 152, 40 164, 48 174" stroke="#260f05" stroke-width="10"/>
+                  <path d="M54 54 C44 60, 44 72, 52 78 C58 82, 44 94, 49 106 C54 116, 41 128, 47 142 C52 152, 42 164, 48 174" stroke="url(#cardCurlShine)" stroke-width="4.5"/>
+                  <path d="M126 54 C138 60, 138 72, 128 78 C120 82, 138 94, 132 106 C126 116, 142 128, 134 142 C128 152, 140 164, 132 174" stroke="#260f05" stroke-width="10"/>
+                  <path d="M126 54 C136 60, 136 72, 128 78 C122 82, 136 94, 131 106 C126 116, 139 128, 133 142 C128 152, 138 164, 132 174" stroke="url(#cardCurlShine)" stroke-width="4.5"/>
+                </g>
+
+                <!-- Sobrancelhas, Olhos verdes, Blush e Sorriso -->
+                <path d="M64 64 Q72 60 80 64" fill="none" stroke="#592913" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M100 64 Q108 60 116 64" fill="none" stroke="#592913" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="72" cy="77" rx="9.5" ry="10.5" fill="#ffffff"/>
+                <circle cx="72" cy="78" r="7.2" fill="#2e7d32"/>
+                <circle cx="72" cy="78" r="4.2" fill="#123815"/>
+                <circle cx="69" cy="74" r="2.6" fill="#ffffff"/>
+                <ellipse cx="108" cy="77" rx="9.5" ry="10.5" fill="#ffffff"/>
+                <circle cx="108" cy="78" r="7.2" fill="#2e7d32"/>
+                <circle cx="108" cy="78" r="4.2" fill="#123815"/>
+                <circle cx="105" cy="74" r="2.6" fill="#ffffff"/>
+                <ellipse cx="64" cy="89" rx="8.5" ry="4" fill="#ff758f" opacity="0.55"/>
+                <ellipse cx="116" cy="89" rx="8.5" ry="4" fill="#ff758f" opacity="0.55"/>
+                <path d="M81 98 Q90 105 99 98" fill="none" stroke="#c96a5b" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+
+              <span class="absolute bottom-1.5 right-1.5 bg-emerald-500 w-2.5 h-2.5 rounded-full ring-2 ring-white" title="Online agora"></span>
+            </div>
+
+            <div class="text-left px-1">
+              <div class="font-bold text-xs sm:text-sm text-slate-800 flex items-center justify-between">
+                <span class="flex items-center gap-1">Nathalya <span class="text-sky-500 text-xs">✓</span></span>
+                <span class="text-[10px] text-emerald-600 font-semibold">62178 km</span>
+              </div>
+              <div class="mt-1 bg-pink-100 text-pink-700 text-[10px] sm:text-xs font-bold py-0.5 px-1.5 rounded-lg text-center border border-pink-200">
+                taurina e matogrosense
+              </div>
+            </div>
+
+            <!-- Botãozinho de coração na base do cartão -->
+            <div class="flex justify-center">
+              <span class="w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs shadow">❤️</span>
+            </div>
+          </div>
+
+          <!-- Selo exibido após Geovana dar Match -->
+          <div id="matchedBadgeGeovana" class="hidden w-32 sm:w-40 h-44 sm:h-52 rounded-2xl bg-emerald-500/20 backdrop-blur-md border-2 border-emerald-400 flex-col items-center justify-center text-center p-3 shadow-[0_0_25px_rgba(52,211,153,0.5)]">
+            <span class="text-3xl sm:text-4xl mb-1">💘</span>
+            <span class="font-bold text-emerald-300 text-xs sm:text-sm tracking-wide">match!</span>
+            <span class="text-[11px] text-emerald-100/80 mt-1">aguardando a nathalya acordar :( </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Inferior da Geovana: Badge do Nome + Botão Dar Match -->
+      <div class="w-full max-w-md flex items-center justify-between gap-2 pt-1 z-20">
+        <div class="hud-badge flex items-center gap-1.5 p-1.5 rounded-full">
+          <span class="w-7 h-7 rounded-full bg-pink-500 flex items-center justify-center text-xs shadow">❤️</span>
+          <span class="w-7 h-7 rounded-full bg-sky-500 flex items-center justify-center text-xs shadow">💬</span>
+          <span class="hud-name-cyan px-3 py-1 rounded-full font-bold text-xs sm:text-sm tracking-wider text-white">
+            GEOVANA
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LADO DIREITO: NATHALYA
+    ========================================================== -->
+    <section id="sideNathalya" class="room-scene-nathalya relative flex flex-col justify-between items-center p-3 sm:p-6 overflow-hidden">
+      <!-- Sala detalhada com quadros, estante com livros/plantas, sofá com almofadas, tapete e mesa de centro -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-75 z-0" viewBox="0 0 640 520" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="natFloorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1f2c3d"/>
+            <stop offset="100%" stop-color="#111824"/>
+          </linearGradient>
+          <linearGradient id="natSofaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#364a66"/>
+            <stop offset="100%" stop-color="#223045"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Parede e piso -->
+        <rect x="0" y="0" width="640" height="388" fill="#1b2536"/>
+        <rect x="0" y="388" width="640" height="132" fill="url(#natFloorGrad)"/>
+        <line x1="0" y1="388" x2="640" y2="388" stroke="#486285" stroke-width="3"/>
+        <line x1="0" y1="422" x2="640" y2="422" stroke="#28384f" stroke-width="2"/>
+        <line x1="0" y1="464" x2="640" y2="464" stroke="#202d40" stroke-width="2"/>
+
+        <!-- Tapete da sala -->
+        <ellipse cx="320" cy="442" rx="195" ry="34" fill="#26354a" stroke="#54729c" stroke-width="2"/>
+        <ellipse cx="320" cy="442" rx="166" ry="23" fill="none" stroke="#7ea2d4" stroke-width="1.5" opacity="0.5"/>
+
+        <!-- Quadros decorativos na parede -->
+        <rect x="54" y="68" width="104" height="122" rx="8" fill="#2a3952" stroke="#6482ad" stroke-width="4"/>
+        <rect x="66" y="80" width="80" height="98" rx="4" fill="#182233"/>
+        <circle cx="106" cy="116" r="20" fill="#fb7185" opacity="0.45"/>
+        <polygon points="66,178 98,136 124,162 146,144 146,178" fill="#38bdf8" opacity="0.35"/>
+
+        <rect x="174" y="88" width="84" height="88" rx="8" fill="#2a3952" stroke="#6482ad" stroke-width="4"/>
+        <rect x="186" y="100" width="60" height="64" rx="4" fill="#182233"/>
+        <rect x="198" y="114" width="36" height="36" rx="18" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0.65"/>
+
+        <!-- Estante alta com livros e planta -->
+        <rect x="468" y="112" width="128" height="276" rx="8" fill="#222f42" stroke="#476185" stroke-width="3"/>
+        <line x1="468" y1="184" x2="596" y2="184" stroke="#476185" stroke-width="3"/>
+        <line x1="468" y1="256" x2="596" y2="256" stroke="#476185" stroke-width="3"/>
+        <line x1="468" y1="324" x2="596" y2="324" stroke="#476185" stroke-width="3"/>
+        <!-- Vaso e planta no topo da estante -->
+        <rect x="514" y="92" width="34" height="20" rx="4" fill="#9a5b3c"/>
+        <circle cx="531" cy="76" r="18" fill="#22c55e" opacity="0.55"/>
+        <circle cx="514" cy="82" r="12" fill="#4ade80" opacity="0.45"/>
+        <circle cx="548" cy="82" r="12" fill="#16a34a" opacity="0.5"/>
+        <!-- Livros nas prateleiras -->
+        <rect x="482" y="148" width="12" height="34" rx="2" fill="#f43f5e" opacity="0.7"/>
+        <rect x="497" y="152" width="12" height="30" rx="2" fill="#38bdf8" opacity="0.7"/>
+        <rect x="512" y="145" width="14" height="37" rx="2" fill="#fbbf24" opacity="0.7"/>
+        <rect x="546" y="220" width="14" height="34" rx="2" fill="#a78bfa" opacity="0.7"/>
+        <rect x="563" y="216" width="14" height="38" rx="2" fill="#34d399" opacity="0.7"/>
+
+        <!-- Sofá espaçoso com almofadas -->
+        <rect x="128" y="268" width="286" height="120" rx="18" fill="url(#natSofaGrad)" stroke="#58759e" stroke-width="3"/>
+        <rect x="146" y="234" width="250" height="46" rx="14" fill="#3f5778"/>
+        <!-- Almofadas -->
+        <rect x="156" y="252" width="56" height="52" rx="10" fill="#54739e" transform="rotate(-6 184 278)"/>
+        <rect x="330" y="252" width="56" height="52" rx="10" fill="#54739e" transform="rotate(6 358 278)"/>
+        <!-- Pés do sofá -->
+        <rect x="142" y="386" width="16" height="16" rx="4" fill="#1a2433"/>
+        <rect x="384" y="386" width="16" height="16" rx="4" fill="#1a2433"/>
+
+        <!-- Mesa de centro com revista e caneca -->
+        <rect x="206" y="346" width="134" height="42" rx="8" fill="#4a382d" stroke="#6e5444" stroke-width="2"/>
+        <rect x="228" y="338" width="38" height="8" rx="2" fill="#e2e8f0" opacity="0.7"/>
+        <rect x="292" y="334" width="16" height="12" rx="3" fill="#fb7185" opacity="0.75"/>
+      </svg>
+
+      <!-- Área Central do Lado da Nathalya: Cartão de Match + Personagem -->
+      <div class="relative z-10 flex-1 w-full max-w-md flex items-center justify-center">
+        <!-- Cartão Interativo de Swipe (Na tela da Nathalya) -->
+        <div class="relative z-10 -mr-4 sm:-mr-6">
+          <div id="cardNathalya" data-player="nathalya" class="swipe-card relative w-32 sm:w-40 h-44 sm:h-52 rounded-2xl bg-gradient-to-b from-white to-purple-50 text-slate-900 p-2 flex flex-col justify-between border-2 border-purple-300">
+            <div class="like-stamp opacity-0 transition-opacity duration-150 absolute top-3 left-3 z-20 border-2 border-emerald-500 bg-emerald-500/20 text-emerald-600 font-bold text-xs px-2 py-0.5 rounded-md -rotate-12">
+              LIKE ❤️
+            </div>
+            <div class="nope-stamp opacity-0 transition-opacity duration-150 absolute top-3 right-2 z-20 border-2 border-amber-500 bg-amber-400 text-slate-950 font-bold text-[10px] px-1.5 py-0.5 rounded-md rotate-6 shadow">
+              🚫 SEM FUGA!
+            </div>
+
+            <!-- Retrato fiel da Geovana no cartão da Nathalya -->
+            <div class="w-full h-28 sm:h-32 rounded-xl bg-gradient-to-b from-slate-900 via-slate-800 to-amber-950/60 flex items-end justify-center overflow-hidden relative shadow-inner">
+              <!-- Luzes bokeh urbanas no fundo do retrato -->
+              <span class="absolute top-2 right-3 w-3 h-3 rounded-full bg-amber-300/65 blur-[1px]"></span>
+              <span class="absolute top-5 left-3 w-2.5 h-2.5 rounded-full bg-orange-400/55 blur-[1px]"></span>
+              <span class="absolute bottom-7 right-2 w-2 h-2 rounded-full bg-rose-400/50 blur-[1px]"></span>
+
+              <!-- FOTO DA GEOVANA: Coloque o arquivo "geovana.jpg" na mesma pasta do seu index.html -->
+              <img
+                id="photoGeovana"
+                src="geovana.jpg"
+                alt="Foto da Geovana"
+                onerror="this.classList.add('hidden'); document.getElementById('svgPhotoGeovana').classList.remove('hidden');"
+                class="w-full h-full object-cover object-top"
+              />
+
+              <!-- Ilustração SVG de reserva (aparece automaticamente caso o arquivo geovana.jpg ainda não esteja na pasta) -->
+              <svg id="svgPhotoGeovana" viewBox="0 0 180 180" class="hidden w-full h-full">
+                <defs>
+                  <radialGradient id="cardGeoSkin" cx="50%" cy="48%" r="55%">
+                    <stop offset="0%" stop-color="#ffe3cf"/>
+                    <stop offset="75%" stop-color="#f4be9c"/>
+                    <stop offset="100%" stop-color="#e09e79"/>
+                  </radialGradient>
+                  <linearGradient id="cardGeoHoodie" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2e323d"/>
+                    <stop offset="100%" stop-color="#13151b"/>
+                  </linearGradient>
+                  <linearGradient id="cardGeoCap" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#646a65"/>
+                    <stop offset="100%" stop-color="#383c39"/>
+                  </linearGradient>
+                </defs>
+                <!-- Moletom Preto -->
+                <path d="M32 148 Q42 124 90 124 Q138 124 148 148 L158 180 L22 180 Z" fill="url(#cardGeoHoodie)"/>
+                <path d="M54 126 Q90 144 126 126 Q120 140 90 141 Q60 140 54 126 Z" fill="#1a1c23"/>
+                <line x1="77" y1="138" x2="75" y2="168" stroke="#474d5c" stroke-width="3" stroke-linecap="round"/>
+                <line x1="103" y1="138" x2="105" y2="168" stroke="#474d5c" stroke-width="3" stroke-linecap="round"/>
+                <!-- Pescoço e Orelhas -->
+                <rect x="76" y="108" width="28" height="22" rx="8" fill="#e5a683"/>
+                <circle cx="48" cy="80" r="10" fill="#f4be9c"/>
+                <circle cx="132" cy="80" r="10" fill="#f4be9c"/>
+                <!-- Brinco de argola -->
+                <circle cx="46" cy="91" r="5" fill="none" stroke="#f1f5f9" stroke-width="2.2"/>
+                <circle cx="46" cy="97" r="1.8" fill="#ffffff"/>
+                <!-- Cabeça estilo Roblox -->
+                <rect x="50" y="36" width="80" height="82" rx="26" fill="url(#cardGeoSkin)"/>
+                <!-- Cabelo castanho ondulado -->
+                <path d="M46 64 Q42 45 58 38 Q90 29 122 38 Q138 45 134 64 Q128 52 118 55 Q106 44 90 52 Q74 44 62 55 Q52 52 46 64 Z" fill="#542914"/>
+                <path d="M64 44 Q72 56 80 48 Q86 58 94 47 Q102 56 110 48" fill="none" stroke="#6e371c" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- Boné Cinza Escuro com emblema -->
+                <path d="M50 46 C50 15, 130 15, 130 46 Z" fill="url(#cardGeoCap)"/>
+                <path d="M48 45 Q90 35 132 45 Q134 51 90 46 Q46 51 48 45 Z" fill="#2c302d"/>
+                <ellipse cx="90" cy="28" rx="13" ry="5.5" fill="#1e201f" stroke="#d4af37" stroke-width="1.2"/>
+                <!-- Sobrancelhas com risquinho -->
+                <path d="M62 63 Q72 59 80 63" fill="none" stroke="#3b1d0e" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="67" y1="59" x2="65" y2="66" stroke="#f8ceb4" stroke-width="2"/>
+                <path d="M100 63 Q108 59 118 63" fill="none" stroke="#3b1d0e" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Olhos fechados sorrindo -->
+                <path d="M62 76 Q71 67 80 76" fill="none" stroke="#1e1b18" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M100 76 Q109 67 118 76" fill="none" stroke="#1e1b18" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Bochechas e sardas -->
+                <ellipse cx="65" cy="86" rx="9" ry="4.5" fill="#ff7b7b" opacity="0.48"/>
+                <ellipse cx="115" cy="86" rx="9" ry="4.5" fill="#ff7b7b" opacity="0.48"/>
+                <circle cx="79" cy="84" r="1.2" fill="#b86b4b"/><circle cx="85" cy="82" r="1.2" fill="#b86b4b"/>
+                <circle cx="90" cy="84" r="1.2" fill="#b86b4b"/><circle cx="95" cy="82" r="1.2" fill="#b86b4b"/>
+                <circle cx="101" cy="84" r="1.2" fill="#b86b4b"/>
+                <!-- Sorriso -->
+                <path d="M76 96 Q90 100 104 96 Q101 110 90 110 Q79 110 76 96 Z" fill="#ffffff" stroke="#c97a63" stroke-width="1.5"/>
+              </svg>
+
+              <span class="absolute bottom-1.5 right-1.5 bg-emerald-500 w-2.5 h-2.5 rounded-full ring-2 ring-white" title="Online agora"></span>
+            </div>
+
+            <div class="text-left px-1">
+              <div class="font-bold text-xs sm:text-sm text-slate-800 flex items-center justify-between">
+                <span class="flex items-center gap-1">Geovana <span class="text-pink-500 text-xs">✓</span></span>
+                <span class="text-[10px] text-emerald-600 font-semibold">1 km</span>
+              </div>
+              <div class="mt-1 bg-purple-100 text-purple-700 text-[10px] sm:text-xs font-bold py-0.5 px-1.5 rounded-lg text-center border border-purple-200">
+              n sei fazer bio
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <span class="w-6 h-6 rounded-full bg-purple-500 text-white flex items-center justify-center text-xs shadow">✨</span>
+            </div>
+          </div>
+
+          <!-- Selo exibido após Nathalya dar Match -->
+          <div id="matchedBadgeNathalya" class="hidden w-32 sm:w-40 h-44 sm:h-52 rounded-2xl bg-emerald-500/20 backdrop-blur-md border-2 border-emerald-400 flex-col items-center justify-center text-center p-3 shadow-[0_0_25px_rgba(52,211,153,0.5)]">
+            <span class="text-3xl sm:text-4xl mb-1">💖</span>
+            <span class="font-bold text-emerald-300 text-xs sm:text-sm tracking-wide">MATCH!</span>
+            <span class="text-[11px] text-emerald-100/80 mt-1">aguardando a geovana acordar...</span>
+          </div>
+        </div>
+
+        <!-- Avatar Estilizado da Nathalya (segurando e deslizando no celular) -->
+        <div class="character-float-delayed w-44 sm:w-64 md:w-72 flex-shrink-0 -mr-10 sm:-mr-16 pointer-events-none">
+          <svg viewBox="0 0 260 310" class="w-full h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.7)]">
+            <defs>
+              <radialGradient id="natSkin" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#ffe8d6"/>
+                <stop offset="75%" stop-color="#f5c4a6"/>
+                <stop offset="100%" stop-color="#e3a684"/>
+              </radialGradient>
+              <linearGradient id="natJacket" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#323542"/>
+                <stop offset="100%" stop-color="#121318"/>
+              </linearGradient>
+              <linearGradient id="natBag" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="100%" stop-color="#991b1b"/>
+              </linearGradient>
+              <linearGradient id="curlShine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a8623c"/>
+                <stop offset="100%" stop-color="#693318"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Massa volumosa 100% cacheada atrás e nas laterais -->
+            <g fill="#2b1206">
+              <circle cx="130" cy="48" r="36"/><circle cx="94" cy="58" r="30"/><circle cx="166" cy="58" r="30"/>
+              <circle cx="68" cy="84" r="29"/><circle cx="192" cy="84" r="29"/>
+              <circle cx="56" cy="118" r="30"/><circle cx="204" cy="118" r="30"/>
+              <circle cx="52" cy="154" r="31"/><circle cx="208" cy="154" r="31"/>
+              <circle cx="54" cy="192" r="32"/><circle cx="206" cy="192" r="32"/>
+              <circle cx="60" cy="228" r="30"/><circle cx="200" cy="228" r="30"/>
+            </g>
+
+            <!-- Camada de anéis de cachos cheios -->
+            <g fill="#47200e">
+              <circle cx="102" cy="50" r="20"/><circle cx="158" cy="50" r="20"/>
+              <circle cx="72" cy="74" r="20"/><circle cx="188" cy="74" r="20"/>
+              <circle cx="58" cy="108" r="21"/><circle cx="202" cy="108" r="21"/>
+              <circle cx="54" cy="144" r="22"/><circle cx="206" cy="144" r="22"/>
+              <circle cx="56" cy="182" r="22"/><circle cx="204" cy="182" r="22"/>
+              <circle cx="62" cy="218" r="21"/><circle cx="198" cy="218" r="21"/>
+            </g>
+
+            <!-- Jaqueta de couro preta com gola e zíper -->
+            <path d="M52 225 Q65 188 130 188 Q195 188 208 225 L222 310 L38 310 Z" fill="url(#natJacket)"/>
+            <path d="M104 190 L156 190 L148 310 L112 310 Z" fill="#0f1015"/>
+            <line x1="130" y1="192" x2="130" y2="310" stroke="#94a3b8" stroke-width="2.5"/>
+            <!-- Lapelas da jaqueta -->
+            <polygon points="94,190 115,190 110,242 80,224" fill="#3f4352"/>
+            <polygon points="166,190 145,190 150,242 180,224" fill="#3f4352"/>
+            <!-- Botões metálicos -->
+            <circle cx="90" cy="220" r="3" fill="#e2e8f0"/>
+            <circle cx="170" cy="220" r="3" fill="#e2e8f0"/>
+
+            <!-- Alça da bolsa vermelha cruzada no ombro direito -->
+            <path d="M176 192 L198 310 L182 310 L162 194 Z" fill="url(#natBag)"/>
+
+            <!-- Pescoço e Cabeça -->
+            <rect x="112" y="160" width="36" height="32" rx="12" fill="#eab291"/>
+            <rect x="76" y="54" width="108" height="112" rx="46" fill="url(#natSkin)"/>
+
+            <!-- Cachinhos fofos no topo e testa -->
+            <g fill="#47200e">
+              <circle cx="106" cy="52" r="15"/><circle cx="154" cy="52" r="15"/>
+              <circle cx="88" cy="60" r="14"/><circle cx="172" cy="60" r="14"/>
+            </g>
+            <g fill="none" stroke="url(#curlShine)" stroke-width="4.5" stroke-linecap="round">
+              <path d="M98 50 C104 42, 114 44, 114 54"/>
+              <path d="M162 50 C156 42, 146 44, 146 54"/>
+              <path d="M80 62 C86 52, 96 54, 94 64"/>
+              <path d="M180 62 C174 52, 164 54, 166 64"/>
+            </g>
+
+            <!-- Cachos espirais definidos nas laterais até os ombros -->
+            <g fill="none" stroke-linecap="round">
+              <!-- Esquerda -->
+              <path d="M78 78 C60 86, 60 104, 74 112 C86 118, 60 134, 68 152 C76 166, 54 182, 66 202 C74 216, 56 232, 68 248" stroke="#260f05" stroke-width="14"/>
+              <path d="M78 78 C63 86, 63 104, 74 112 C83 118, 63 134, 70 152 C76 166, 58 182, 68 202 C74 216, 59 232, 69 248" stroke="url(#curlShine)" stroke-width="6"/>
+              <path d="M60 94 C44 104, 44 124, 58 134 C68 142, 44 160, 52 180 C60 196, 42 216, 54 236" stroke="#331508" stroke-width="13"/>
+              <path d="M60 94 C47 104, 47 124, 58 134 C65 142, 47 160, 54 180 C60 196, 45 216, 55 236" stroke="#9e5834" stroke-width="5"/>
+
+              <!-- Direita -->
+              <path d="M182 78 C200 86, 200 104, 186 112 C174 118, 200 134, 192 152 C184 166, 206 182, 194 202 C186 216, 204 232, 192 248" stroke="#260f05" stroke-width="14"/>
+              <path d="M182 78 C197 86, 197 104, 186 112 C177 118, 197 134, 190 152 C184 166, 202 182, 192 202 C186 216, 201 232, 191 248" stroke="url(#curlShine)" stroke-width="6"/>
+              <path d="M200 94 C216 104, 216 124, 202 134 C192 142, 216 160, 208 180 C200 196, 218 216, 206 236" stroke="#331508" stroke-width="13"/>
+              <path d="M200 94 C213 104, 213 124, 202 134 C195 142, 213 160, 206 180 C200 196, 215 216, 205 236" stroke="#9e5834" stroke-width="5"/>
+            </g>
+
+            <!-- Sobrancelhas -->
+            <path d="M92 94 Q104 89 116 94" fill="none" stroke="#592913" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M144 94 Q156 89 168 94" fill="none" stroke="#592913" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Olhos verdes brilhantes e expressivos -->
+            <ellipse cx="104" cy="112" rx="13" ry="14.5" fill="#ffffff"/>
+            <circle cx="104" cy="113" r="10" fill="#2e7d32"/>
+            <circle cx="104" cy="113" r="5.8" fill="#123815"/>
+            <circle cx="100" cy="108" r="3.6" fill="#ffffff"/>
+            <circle cx="108" cy="116" r="1.5" fill="#a7f3d0"/>
+            <path d="M89 108 Q104 96 118 110" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+
+            <ellipse cx="156" cy="112" rx="13" ry="14.5" fill="#ffffff"/>
+            <circle cx="156" cy="113" r="10" fill="#2e7d32"/>
+            <circle cx="156" cy="113" r="5.8" fill="#123815"/>
+            <circle cx="152" cy="108" r="3.6" fill="#ffffff"/>
+            <circle cx="160" cy="116" r="1.5" fill="#a7f3d0"/>
+            <path d="M142 110 Q156 96 171 108" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Blush rosado e sorriso suave -->
+            <ellipse cx="92" cy="128" rx="12" ry="5.5" fill="#ff758f" opacity="0.55"/>
+            <ellipse cx="168" cy="128" rx="12" ry="5.5" fill="#ff758f" opacity="0.55"/>
+            <path d="M117 141 Q130 151 143 141" fill="none" stroke="#c96a5b" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Mãos segurando o smartphone e deslizando no app -->
+            <g transform="rotate(8 90 245)">
+              <rect x="66" y="210" width="46" height="76" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+              <rect x="71" y="217" width="36" height="62" rx="6" fill="#312e81"/>
+              <rect x="76" y="223" width="26" height="34" rx="4" fill="#f5f3ff"/>
+              <circle cx="89" cy="268" r="5" fill="#ec4899"/>
+            </g>
+            <rect x="64" y="242" width="26" height="22" rx="10" fill="#f5c4a6"/>
+            <path d="M108 242 Q122 234 132 238" fill="none" stroke="#f5c4a6" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Barra Inferior da Nathalya: Badge do Nome + Botão Dar Match -->
+      <div class="w-full max-w-md flex items-center justify-between gap-2 pt-1 z-20">
+        <div class="hud-badge flex items-center gap-1.5 p-1.5 rounded-full">
+          <span class="w-7 h-7 rounded-full bg-pink-500 flex items-center justify-center text-xs shadow">❤️</span>
+          <span class="w-7 h-7 rounded-full bg-amber-400 flex items-center justify-center text-xs shadow">✨</span>
+          <span class="hud-name-pink px-3 py-1 rounded-full font-bold text-xs sm:text-sm tracking-wider text-white">
+            NATHALYA
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL DE CELEBRAÇÃO (QUANDO AMBAS DÃO MATCH)
+  ========================================================== -->
+  <div id="matchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="modal-pop relative w-full max-w-md rounded-3xl bg-gradient-to-b from-[#1e1b4b] via-[#17153b] to-[#0f0e26] border-2 border-pink-400 p-6 sm:p-7 text-center shadow-[0_0_50px_rgba(255,46,147,0.65)]">
+      <div class="text-4xl sm:text-5xl mb-2">✨💖✨</div>
+      <h2 class="text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-pink-300 to-amber-200 tracking-wide">
+         MATCH!
+      </h2>
+
+      <!-- Notificação: Nova mensagem de Nathalya! -->
+      <div class="mt-4 rounded-2xl bg-white/10 border border-pink-300/40 p-3.5 text-left shadow-lg">
+        <div class="flex items-center gap-3">
+          <img
+            src="nathalya.jpg"
+            alt="Foto de Nathalya"
+            class="w-11 h-11 rounded-full object-cover border-2 border-pink-400 shrink-0"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffe4e6/9f1239?text=N';"
+          />
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-pink-300">
+              Nova mensagem de Nathalya!
+            </div>
+            <div class="text-xs text-pink-100/75 font-medium">
+              Para Geovana • agora
+            </div>
+          </div>
+          <button
+            id="arrowNextSceneBtn"
+            type="button"
+            title="Ir para a próxima cena"
+            class="w-9 h-9 rounded-full bg-pink-500 hover:bg-pink-400 text-white font-bold text-lg flex items-center justify-center shadow transition cursor-pointer shrink-0"
+          >
+            &gt;
+          </button>
+        </div>
+        <p class="mt-2.5 rounded-xl bg-black/35 border border-white/10 px-3 py-2 text-xs sm:text-sm text-white leading-relaxed">
+          “meu deus voce é meu sonho de mulher, boa noite, quer casar comigo”
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button id="replayBtn" class="btn-match px-5 py-2.5 rounded-full font-bold text-sm text-white cursor-pointer">
+          Jogar Novamente 🔄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------------------------------------------------------
+    // 1. ESTADO DO JOGO
+    // ---------------------------------------------------------
+    const gameState = {
+      geovanaMatched: false,
+      nathalyaMatched: false,
+      celebrationActive: false
+    };
+
+    const statusGeovanaEl = document.getElementById('statusGeovana');
+    const statusNathalyaEl = document.getElementById('statusNathalya');
+    const matchedBadgeGeovana = document.getElementById('matchedBadgeGeovana');
+    const matchedBadgeNathalya = document.getElementById('matchedBadgeNathalya');
+    const instructionTextEl = document.getElementById('instructionText');
+    const btnMatchGeovana = document.getElementById('btnMatchGeovana');
+    const btnMatchNathalya = document.getElementById('btnMatchNathalya');
+    const cardGeovana = document.getElementById('cardGeovana');
+    const cardNathalya = document.getElementById('cardNathalya');
+    const matchModal = document.getElementById('matchModal');
+    const replayBtn = document.getElementById('replayBtn');
+    const arrowNextSceneBtn = document.getElementById('arrowNextSceneBtn');
+
+    // ---------------------------------------------------------
+    // 2. MÚSICA DE FUNDO AUTOMÁTICA
+    // ---------------------------------------------------------
+    const bgMusicPlayer = document.getElementById('bgMusicPlayer');
+
+  
+function tryAutoplayMusic() {
+  if (!bgMusicPlayer) return;
+
+  bgMusicPlayer.play()
+    .then(() => {
+      document.removeEventListener('pointerdown', tryAutoplayMusic);
+      document.removeEventListener('keydown', tryAutoplayMusic);
+    })
+    .catch(() => {
+      // Se o Android bloquear, tenta novamente no próximo toque.
+    });
+}
+
+window.addEventListener('load', tryAutoplayMusic);
+document.addEventListener('pointerdown', tryAutoplayMusic);
+document.addEventListener('keydown', tryAutoplayMusic);
+
+
+    window.addEventListener('load', tryAutoplayMusic);
+    document.addEventListener('pointerdown', tryAutoplayMusic, { once: true });
+    document.addEventListener('keydown', tryAutoplayMusic, { once: true });
+
+    // ---------------------------------------------------------
+    // 3. CRIAÇÃO DE LUZES BOKEH NOTURNAS
+    // ---------------------------------------------------------
+    function createStreetBokeh() {
+      const container = document.getElementById('skylineContainer');
+      if (!container) return;
+      const colors = ['#fbbf24', '#ff2e93', '#38bdf8', '#c084fc', '#fb7185'];
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'bokeh';
+        const size = Math.random() * 22 + 10;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 85}%`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        dot.style.animationDuration = `${4 + Math.random() * 4}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. MECÂNICA DE SWIPE (Arrastar cartão para a direita)
+    // ---------------------------------------------------------
+    const prankMessages = [
+      '🚫 SEM FUGA!',
+      '🚫 TENTOU FUGIR?',
+      '🚫 VOLTA PRA CÁ!',
+      '🚫 NÃO TEM REJEIÇÃO!'
+    ];
+
+    function triggerLeftPrank(card, nopeStamp) {
+      if (!card) return;
+      const randomMsg = prankMessages[Math.floor(Math.random() * prankMessages.length)];
+      if (nopeStamp) {
+        nopeStamp.textContent = randomMsg;
+        nopeStamp.style.opacity = '1';
+      }
+
+      card.style.transform = '';
+      card.classList.remove('prank-wiggle');
+      void card.offsetWidth;
+      card.classList.add('prank-wiggle');
+
+      setTimeout(() => {
+        card.classList.remove('prank-wiggle');
+        if (nopeStamp) {
+          nopeStamp.style.opacity = '0';
+        }
+      }, 650);
+    }
+
+    function setupSwipeCard(card, playerKey) {
+      if (!card) return;
+      let isDragging = false;
+      let startX = 0;
+      let currentX = 0;
+      const likeStamp = card.querySelector('.like-stamp');
+      const nopeStamp = card.querySelector('.nope-stamp');
+
+      const onPointerDown = (e) => {
+        if ((playerKey === 'geovana' && gameState.geovanaMatched) ||
+            (playerKey === 'nathalya' && gameState.nathalyaMatched)) {
+          return;
+        }
+        isDragging = true;
+        startX = e.clientX;
+        currentX = 0;
+        card.classList.add('dragging');
+        card.setPointerCapture(e.pointerId);
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDragging) return;
+        currentX = e.clientX - startX;
+        const rotate = currentX * 0.08;
+        card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+        if (currentX > 15) {
+          if (likeStamp) likeStamp.style.opacity = Math.min(currentX / 75, 1);
+          if (nopeStamp) nopeStamp.style.opacity = '0';
+        } else if (currentX < -15) {
+          if (nopeStamp) nopeStamp.style.opacity = Math.min(Math.abs(currentX) / 65, 1);
+          if (likeStamp) likeStamp.style.opacity = '0';
+        } else {
+          if (likeStamp) likeStamp.style.opacity = '0';
+          if (nopeStamp) nopeStamp.style.opacity = '0';
+        }
+      };
+
+      const endDrag = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        card.classList.remove('dragging');
+
+        if (likeStamp) likeStamp.style.opacity = '0';
+
+        if (currentX > 65) {
+          card.style.transform = 'translateX(140px) rotate(14deg)';
+          setTimeout(() => {
+            card.style.transform = 'translateX(0px) rotate(0deg)';
+          }, 260);
+          confirmMatch(playerKey);
+        } else if (currentX < -45) {
+          // Retorna para o lugar sem ativar o match
+          triggerLeftPrank(card, nopeStamp);
+        } else {
+          card.style.transform = 'translateX(0px) rotate(0deg)';
+          if (nopeStamp) nopeStamp.style.opacity = '0';
+        }
+        currentX = 0;
+      };
+
+      card.addEventListener('pointerdown', onPointerDown);
+      card.addEventListener('pointermove', onPointerMove);
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
+    }
+
+    // ---------------------------------------------------------
+    // 5. CONFIRMAÇÃO DE MATCH E CELEBRAÇÃO
+    // ---------------------------------------------------------
+    function confirmMatch(playerKey) {
+      if (playerKey === 'geovana' && !gameState.geovanaMatched) {
+        gameState.geovanaMatched = true;
+        if (statusGeovanaEl) statusGeovanaEl.textContent = 'MATCH! 💖';
+        if (btnMatchGeovana) {
+          btnMatchGeovana.disabled = true;
+          btnMatchGeovana.textContent = 'MATCH FEITO! ✓';
+        }
+        if (cardGeovana) cardGeovana.classList.add('hidden');
+        if (matchedBadgeGeovana) {
+          matchedBadgeGeovana.classList.remove('hidden');
+          matchedBadgeGeovana.classList.add('flex');
+        }
+      }
+
+      if (playerKey === 'nathalya' && !gameState.nathalyaMatched) {
+        gameState.nathalyaMatched = true;
+        if (statusNathalyaEl) statusNathalyaEl.textContent = 'MATCH! 💖';
+        if (btnMatchNathalya) {
+          btnMatchNathalya.disabled = true;
+          btnMatchNathalya.textContent = 'MATCH FEITO! ✓';
+        }
+        if (cardNathalya) cardNathalya.classList.add('hidden');
+        if (matchedBadgeNathalya) {
+          matchedBadgeNathalya.classList.remove('hidden');
+          matchedBadgeNathalya.classList.add('flex');
+        }
+      }
+
+      updateInstruction();
+
+      if (gameState.geovanaMatched && gameState.nathalyaMatched) {
+        triggerDoubleMatchCelebration();
+      }
+    }
+
+    function updateInstruction() {
+      if (!instructionTextEl) return;
+      if (gameState.geovanaMatched && gameState.nathalyaMatched) {
+        instructionTextEl.textContent = 'MATCH DUPLO! 💖✨';
+      } else if (gameState.geovanaMatched) {
+        instructionTextEl.textContent = '';
+      } else if (gameState.nathalyaMatched) {
+        instructionTextEl.textContent = '';
+      } else {
+        instructionTextEl.textContent = '';
+      }
+    }
+
+ 
+function triggerDoubleMatchCelebration() {
+  if (gameState.celebrationActive) return;
+
+  gameState.celebrationActive = true;
+  startParticles();
+
+  setTimeout(() => {
+    if (matchModal) {
+      matchModal.classList.remove('hidden');
+      matchModal.classList.add('flex');
+    }
+  }, 450);
+}
+
+
+    function resetGame() {
+      gameState.geovanaMatched = false;
+      gameState.nathalyaMatched = false;
+      gameState.celebrationActive = false;
+
+      if (statusGeovanaEl) statusGeovanaEl.textContent = 'Aguardando...';
+      if (statusNathalyaEl) statusNathalyaEl.textContent = 'Aguardando...';
+
+      if (btnMatchGeovana) {
+        btnMatchGeovana.disabled = false;
+        btnMatchGeovana.textContent = 'Dar Match!';
+      }
+      if (btnMatchNathalya) {
+        btnMatchNathalya.disabled = false;
+        btnMatchNathalya.textContent = 'Dar Match!';
+      }
+
+      if (cardGeovana) {
+        cardGeovana.classList.remove('hidden', 'prank-wiggle');
+        cardGeovana.style.transform = 'translateX(0px) rotate(0deg)';
+      }
+      if (cardNathalya) {
+        cardNathalya.classList.remove('hidden', 'prank-wiggle');
+        cardNathalya.style.transform = 'translateX(0px) rotate(0deg)';
+      }
+
+      if (matchedBadgeGeovana) {
+        matchedBadgeGeovana.classList.add('hidden');
+        matchedBadgeGeovana.classList.remove('flex');
+      }
+      if (matchedBadgeNathalya) {
+        matchedBadgeNathalya.classList.add('hidden');
+        matchedBadgeNathalya.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.like-stamp, .nope-stamp').forEach((el) => {
+        el.style.opacity = '0';
+      });
+
+      if (matchModal) {
+        matchModal.classList.add('hidden');
+        matchModal.classList.remove('flex');
+      }
+      particles = [];
+      updateInstruction();
+    }
+
+    if (btnMatchGeovana) {
+      btnMatchGeovana.addEventListener('click', () => confirmMatch('geovana'));
+    }
+    if (btnMatchNathalya) {
+      btnMatchNathalya.addEventListener('click', () => confirmMatch('nathalya'));
+    }
+    if (replayBtn) {
+      replayBtn.addEventListener('click', resetGame);
+    }
+ 
+
+   if (arrowNextSceneBtn) {
+  arrowNextSceneBtn.addEventListener('click', () => {
+    if (!gameState.geovanaMatched || !gameState.nathalyaMatched) {
+      return;
+    }
+
+    arrowNextSceneBtn.textContent = '✓';
+
+    sessionStorage.setItem(
+      'musicaTempo',
+      bgMusicPlayer.currentTime
+    );
+
+    setTimeout(() => {
+      window.location.href = 'cena2/index.html';
+    }, 700);
+  });
+}
+
+
+    // ---------------------------------------------------------
+    // 6. PARTÍCULAS DE CONFETE E CORAÇÕES (CANVAS)
+    // ---------------------------------------------------------
+    const canvas = document.getElementById('celebrationCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let particles = [];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function startParticles() {
+      if (!canvas) return;
+      const colors = ['#ff2e93', '#00f0ff', '#fbbf24', '#4ade80', '#f472b6', '#ffffff'];
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.5,
+          size: Math.random() * 8 + 5,
+          speedY: Math.random() * 3 + 2,
+          speedX: (Math.random() - 0.5) * 3,
+          rotation: Math.random() * Math.PI * 2,
+          rotationSpeed: (Math.random() - 0.5) * 0.12,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isHeart: Math.random() > 0.45
+        });
+      }
+    }
+
+    function drawHeart(x, y, size, color, rotation) {
+      if (!ctx) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = size * 0.5;
+      ctx.moveTo(0, s * 0.6);
+      ctx.bezierCurveTo(-s * 1.4, -s * 0.6, -s * 0.7, -s * 1.8, 0, -s * 0.7);
+      ctx.bezierCurveTo(s * 0.7, -s * 1.8, s * 1.4, -s * 0.6, 0, s * 0.6);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateCanvas() {
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotation += p.rotationSpeed;
+
+          if (p.isHeart) {
+            drawHeart(p.x, p.y, p.size, p.color, p.rotation);
+          } else {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+            ctx.restore();
+          }
+
+          if (p.y > canvas.height + 30) {
+            particles.splice(i, 1);
+          }
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    createStreetBokeh();
+    setupSwipeCard(cardGeovana, 'geovana');
+    setupSwipeCard(cardNathalya, 'nathalya');
+    animateCanvas();
+  </script>
+</body>
+</html>
